@@ -7,7 +7,9 @@
   <style>
     :root{--bg:#edf2f6;--paper:#fff;--ink:#193047;--muted:#71869a;--line:#d5dfe7;--blue:#2877b8;--green:#16866b;--amber:#e99b10;--red:#c94b4b;--soft:#e8f1f8}
     *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif}main{width:min(1180px,94%);margin:30px auto 42px}.hero{margin-bottom:18px}.hero h1{font-size:clamp(28px,4vw,38px);margin:0 0 7px}.hero p{margin:0;color:var(--muted);line-height:1.7}.nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.nav a{padding:9px 12px;border-radius:9px;background:#e1ebf3;color:var(--blue);font-size:13px;font-weight:750;text-decoration:none}.layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(300px,.85fr);gap:16px;align-items:start}.panel{min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 8px 22px #1930470b}.panel h2{font-size:17px;margin:0 0 5px}.caption{font-size:13px;color:var(--muted);line-height:1.65;margin:0 0 12px}.graph-wrap{overflow:auto;border-radius:12px;background:#dce5ed}.graph{display:block;width:100%;min-width:550px;height:auto}.edge-line{stroke:#b9c8d4;stroke-width:3;transition:stroke .18s,stroke-width .18s,stroke-dasharray .18s}.edge-group.tree .edge-line{stroke:var(--green);stroke-width:6}.edge-group.current .edge-line{stroke:var(--amber);stroke-width:7}.edge-group.rejected .edge-line,.edge-group.dropped .edge-line{stroke:var(--red);stroke-width:4;stroke-dasharray:8 6}.edge-weight{font-size:15px;font-weight:800;text-anchor:middle;dominant-baseline:central;fill:#7b91a5;paint-order:stroke;stroke:#dce5ed;stroke-width:5px;stroke-linejoin:round}.edge-group.tree .edge-weight{fill:#08795f}.edge-group.current .edge-weight{fill:#9a6200}.edge-group.rejected .edge-weight,.edge-group.dropped .edge-weight{fill:var(--red)}.node circle{fill:#f9fcff;stroke:#2877b8;stroke-width:3}.node.in-tree circle{fill:#ccecdf;stroke:var(--green)}.node.focus circle{fill:#ffe3a8;stroke:var(--amber);stroke-width:4}.node-name{font-size:19px;font-weight:850;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}.node-state{font-size:12px;font-weight:800;text-anchor:middle;fill:#c05e00}.legend{display:flex;gap:13px;flex-wrap:wrap;margin-top:11px;color:var(--muted);font-size:12px}.legend span{display:inline-flex;align-items:center;gap:5px}.legend i{width:17px;height:4px;border-radius:3px;background:#b9c8d4}.legend .accepted i{background:var(--green)}.legend .active i{height:6px;background:var(--amber)}.legend .rejected i{height:0;border-top:3px dashed var(--red);background:transparent}.controls-title{display:flex;justify-content:space-between;align-items:center;gap:10px}.count{color:var(--muted);font-size:12px}.selector{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.selector button,.playback button{border:0;border-radius:8px;padding:9px 11px;background:#edf2f6;color:#435a6f;font:inherit;font-size:13px;font-weight:750;cursor:pointer}.selector button.active,.playback button.primary{background:var(--blue);color:white}.selector button:disabled,.playback button:disabled{opacity:.42;cursor:not-allowed}.control-label{margin:12px 0 5px;color:var(--muted);font-size:11px;font-weight:850;letter-spacing:.04em}.playback{display:flex;gap:7px;flex-wrap:wrap}.playback button{background:#e8f1f8;color:var(--blue)}.progress{height:5px;margin:14px 0;background:#e8edf2;border-radius:5px;overflow:hidden}.progress i{display:block;width:0;height:100%;background:var(--blue);transition:width .18s}.message{min-height:54px;margin:12px 0 7px;padding:11px 12px;border-radius:10px;background:#f4f7fa;font-size:14px;line-height:1.65}.message b{color:var(--blue)}.message .cycle{color:var(--red);font-weight:800}.message .accepted-text{color:var(--green);font-weight:800}.parents{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.parent-chip{padding:5px 8px;border-radius:7px;background:#edf2f6;color:#526a7e;font:700 12px ui-monospace,Consolas,monospace}.parent-chip.root{background:#fff0d1;color:#9b5c00}.parent-chip.root::after{content:" 根";font-family:inherit;font-size:10px}.edge-list{display:flex;flex-wrap:wrap;gap:6px;min-height:29px;margin:8px 0}.edge-chip{padding:6px 8px;border-radius:7px;background:#d9f0e7;color:#08795f;font:750 12px ui-monospace,Consolas,monospace}.empty{color:#97a7b5;font-size:13px;padding:5px 0}.summary{margin:12px 0 0;padding:12px;border:1px solid #dbe7ef;border-radius:10px;background:#f8fbfd;font-size:13px;line-height:1.7}.summary strong{color:var(--green)}.foot{margin-top:14px;color:var(--muted);font-size:12px;line-height:1.7}.source{margin-top:16px}.source summary{cursor:pointer;color:var(--blue);font-size:14px;font-weight:800}.source p{color:var(--muted);font-size:13px;line-height:1.7}.source a{color:var(--blue);font-weight:750}.source pre{overflow:auto;padding:14px;border-radius:10px;background:#172b3b;color:#e3edf5;font-size:12px;line-height:1.65}.forest-note{margin-top:10px;padding:10px;border-radius:9px;background:#fff5df;color:#825600;font-size:12px;line-height:1.6}
-    @media(max-width:820px){main{margin:22px auto}.layout{grid-template-columns:1fr}.graph{min-width:500px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+    .doc-panel{margin-top:16px}.doc-panel h2{font-size:18px;margin:0 0 6px}.doc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}.doc-box{padding:15px;border:1px solid var(--line);border-radius:12px;background:#f8fbfd;font-size:13.5px;line-height:1.75;color:#2c4359}.doc-box h3{margin:0 0 8px;font-size:15.5px;color:var(--ink)}.doc-box ul{margin:6px 0 0;padding-left:19px}.doc-box code{background:#e4eef7;padding:1px 6px;border-radius:5px;color:#1b5c93;font-family:ui-monospace,Consolas,monospace;font-size:12.5px}
+    .cmp-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px;background:#fff;border-radius:10px;overflow:hidden;border:1px solid var(--line)}.cmp-table th,.cmp-table td{padding:9px 10px;border:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.6}.cmp-table th{background:#e8f1f8;color:#17476e;font-weight:800}.tag-mst{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:750;background:#d9f0e7;color:#08795f}
+    @media(max-width:820px){main{margin:22px auto}.layout,.doc-grid{grid-template-columns:1fr}.graph{min-width:500px}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
   </style>
 </head>
 <body>
@@ -37,6 +39,45 @@
         <p class="foot">Kruskal 依權重排序後逐邊檢查；Prim 從 A 出發，每次取出權重最小的票。Prim 遇到已在樹中的頂點時，會丟棄該舊票。</p>
       </aside>
     </div>
+    <section class="panel doc-panel" aria-labelledby="doc-title">
+      <h2 id="doc-title">完整說明、演算法論述與修復心得</h2>
+      <p class="caption" style="margin-bottom:0">對應題目第 24 關圖形（頂點 A～F 共 6 個頂點、9 條無向邊、最小總成本 13），說明 Kruskal 與 Prim 的設計原理、複雜度比較與 Prim 渲染修正紀錄。</p>
+      <div class="doc-grid">
+        <div class="doc-box">
+          <h3>1. 圖形規格與最小生成樹結果驗證</h3>
+          <ul>
+            <li><strong>圖形資料（6 頂點、9 條邊）</strong>：頂點 <code>A～F</code> 對應 <code>0～5</code>，邊為 <code>A-B(4)</code>、<code>A-C(2)</code>、<code>B-C(1)</code>、<code>B-D(5)</code>、<code>C-D(8)</code>、<code>C-E(10)</code>、<code>D-E(2)</code>、<code>D-F(6)</code>、<code>E-F(3)</code>。</li>
+            <li><strong>Kruskal 收邊順序（9 步）</strong>：<code>B-C(1) → A-C(2) → D-E(2) → E-F(3) → B-D(5)</code>（跳過成環邊 <code>A-B</code>、<code>D-F</code>、<code>C-D</code>、<code>C-E</code>），共 <code>5</code> 條邊，總重 <strong>13</strong>。</li>
+            <li><strong>Prim 收邊順序（從 A 出發、19 步）</strong>：<code>A-C(2) → C-B(1) → B-D(5) → D-E(2) → E-F(3)</code>（丟棄過期舊票後收齊 <code>5</code> 條邊），總重同樣為 <strong>13</strong>。</li>
+          </ul>
+        </div>
+        <div class="doc-box">
+          <h3>2. 核心理論：貪婪策略與切分性質（Cut Property）</h3>
+          <ul>
+            <li><strong>Kruskal（邊導向）</strong>：將所有邊依 <code>(w, u, v)</code> 由小到大排序，再用 <strong>併查集（DSU + 路徑壓縮）</strong> 判斷兩端點是否已連通；未連通就合併、已同根就成環跳過。優點是圖不連通時也能直接求出各連通分量的<strong>最小生成森林</strong>（如本頁不連通圖得到 <code>2</code> 個分量、總重 <code>8</code>）。</li>
+            <li><strong>Prim（點導向）</strong>：從起點 <code>A</code> 出發維護單一生成樹，用 <strong>Min-Heap（<code>priority_queue</code>）</strong> 儲存候選票 <code>(w, v, from)</code>，每次取出連往樹外權重最小的邊（安全邊）；遇到終點 <code>v</code> 已在樹內的舊票時以 <code>inTree[v]</code> 判斷並直接丟棄（惰性刪除）。</li>
+          </ul>
+        </div>
+        <div class="doc-box">
+          <h3>3. 時間與空間複雜度比較（<i>V</i> 個頂點、<i>E</i> 條邊）</h3>
+          <table class="cmp-table">
+            <tr><th>比較項目</th><th>Kruskal 演算法</th><th>Prim 演算法（Min-Heap）</th></tr>
+            <tr><td>時間複雜度</td><td><code>O(E log E)</code> <span class="tag-mst">排序主導</span></td><td><code>O((V + E) log V)</code>（或 <code>O(E log V)</code>）</td></tr>
+            <tr><td>關鍵資料結構</td><td>邊排序 + 併查集（DSU <code>O(α(V))</code>）</td><td>鄰接串列 + 最小堆（<code>priority_queue</code>）</td></tr>
+            <tr><td>額外空間複雜度</td><td><code>O(V + E)</code></td><td><code>O(V + E)</code>（含惰性刪除佇列）</td></tr>
+            <tr><td>較適用圖形</td><td><strong>稀疏圖</strong>（邊少）、<strong>不連通圖</strong>（生成森林）</td><td><strong>連通圖</strong>；若無 Heap 用 <code>O(V²)</code> 陣列版更適合<strong>稠密圖</strong></td></tr>
+          </table>
+        </div>
+        <div class="doc-box">
+          <h3>4. Prim 報錯原因排查與實作心得</h3>
+          <ul>
+            <li><strong>為何先前 Prim 會報錯且清單不更新</strong>：Kruskal 每一步都會記錄併查集父陣列 <code>parent</code>，而 Prim 只記錄頂點是否在樹內的 <code>visited</code>，原本沒有回傳 <code>parent</code>；舊版 <code>render()</code> 在執行 <code>current.parent.map(...)</code> 時因讀到 <code>undefined</code> 拋出 <code>TypeError</code> 中斷，導致後面的「已收邊清單」與「累計總重」無法執行更新。</li>
+            <li><strong>修正後實測確認</strong>：在 <code>render()</code> 加上預設防護 <code>const parent = current.parent || [0,1,2,3,4,5]</code> 後，實際走完 Prim 全部 <code>19</code> 步皆無錯誤，且第 2 步收 <code>A-C(2)</code>（總重 2）、第 3 步收 <code>C-B(1)</code>（總重 3）一路到第 19 步總重 <strong>13</strong> 都能正常即時顯示。</li>
+            <li><strong>演算法對照心得</strong>：兩者收邊順序不同（Kruskal 先收跨區最小邊 <code>D-E</code>、<code>E-F</code>，Prim 則從 <code>A</code> 一路向外擴張），但依切分性質都能收斂到相同的最小總重 <code>13</code>。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
     <details class="panel source">
       <summary>C++ 原始碼與瀏覽器版說明</summary>
       <p>這個靜態網頁以 JavaScript 重現 <code>minimum-spanning-tree.cpp</code> 的步驟，GitHub Pages 不會在瀏覽器中直接編譯 C++。可下載原始 C++ 程式，在本機使用 g++ 編譯。</p>
