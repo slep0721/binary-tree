@@ -4,7 +4,10 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>圖的走訪｜DFS 與 BFS</title>
 <style>
-:root{--bg:#e8eef4;--paper:#fff;--ink:#193047;--muted:#71869a;--edge:#c4d0da;--blue:#2877b8;--green:#16866b;--amber:#e99b10;--purple:#8061bd;--line:#d5dfe7}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif}main{width:min(1120px,94%);margin:28px auto 42px}.head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:18px}.head h1{font-size:clamp(26px,4vw,36px);margin:0}.head p{margin:5px 0 0;color:var(--muted)}a{color:var(--blue);font-weight:700;text-decoration:none}.grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(300px,.8fr);gap:16px;align-items:start}.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 8px 22px #1930470b}.panel h2{font-size:17px;margin:0 0 5px}.caption{font-size:13px;color:var(--muted);line-height:1.6;margin:0 0 12px}.svgbox{overflow:hidden;border-radius:12px;background:#dce5ed}.graph{width:100%;height:auto;display:block}.road{stroke:var(--edge);stroke-width:3;transition:stroke .18s,stroke-width .18s}.road.explored{stroke:var(--purple);stroke-width:4}.road.tree{stroke:var(--green);stroke-width:5}.road.hot{stroke:var(--amber);stroke-width:6;stroke-dasharray:8 5}.path-line{stroke:var(--purple);stroke-width:8;stroke-linecap:round;opacity:.55;pointer-events:none}.node circle{fill:#fff;stroke:#8499ad;stroke-width:2.5;transition:fill .2s,stroke .2s}.node.seen circle{fill:#c8eddf;stroke:var(--green)}.node.frontier circle{stroke:var(--blue);stroke-width:4}.node.current circle{fill:#ffdc91;stroke:#d48808;stroke-width:4}.node.midway circle{fill:#e6ddf8;stroke:var(--purple)}.node-name{font-size:19px;font-weight:800;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}.place{font-size:15px;text-anchor:middle;fill:#7890a5}.start-badge rect{fill:var(--ink)}.start-badge text{fill:white;font-size:11px;font-weight:800;text-anchor:middle;dominant-baseline:central}.cursor{fill:var(--amber);stroke:#fff;stroke-width:4;filter:drop-shadow(0 2px 3px #19304766);pointer-events:none}.legend,.row{display:flex;align-items:center;flex-wrap:wrap;gap:8px 15px}.legend{margin-top:12px;font-size:12px;color:var(--muted)}.legend span{display:inline-flex;align-items:center;gap:5px}.legend i{width:10px;height:10px;border-radius:50%;background:#c8eddf;border:1px solid var(--green)}.legend .kcur{background:#ffdc91;border-color:#d48808}.legend .kfront{background:#fff;border:3px solid var(--blue)}.legend .kpath{width:16px;height:4px;border:0;border-radius:3px;background:var(--purple)}.form{display:grid;grid-template-columns:1fr 1fr auto;gap:9px;align-items:end}.form label{font-size:12px;font-weight:750;color:#526a7e}.form select{display:block;width:100%;margin-top:5px;padding:9px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:inherit}.btn{border:0;border-radius:8px;padding:9px 12px;background:#edf2f6;color:#435a6f;font:inherit;font-size:13px;font-weight:750;cursor:pointer}.btn.primary{background:var(--blue);color:white}.btn:disabled{opacity:.45;cursor:not-allowed}.rule{height:1px;background:#e7edf2;margin:15px 0}.vlabel{font-size:11px;font-weight:800;letter-spacing:.05em;color:var(--muted);margin:12px 0 6px}.tokens{display:flex;flex-wrap:wrap;gap:6px;min-height:29px}.token{display:inline-grid;place-items:center;min-width:29px;height:28px;padding:0 8px;border-radius:7px;background:#eef2f6;color:#52687c;font-size:13px;font-weight:800}.token.head{background:#dcecff;color:#17659b}.token.checked{background:#d9f0e7;color:#12694f}.token.current{outline:2px solid var(--amber)}.empty{color:#a0acb8;font-size:13px;padding:5px 0}.message{min-height:66px;padding:10px 11px;border-radius:9px;background:#f3f7fa;color:#50677c;font-size:13px;line-height:1.65}.controls{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:14px}.controls .btn{font-size:12px;padding:9px 10px}.progress{flex:1 0 100%;height:5px;border-radius:9px;background:#e7edf2;overflow:hidden}.progress i{display:block;height:100%;width:0;background:var(--blue);transition:width .18s}.count{margin-left:auto;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}.foot{color:var(--muted);font-size:12px;line-height:1.6;margin:15px 1px 0}@media(max-width:780px){main{margin:20px auto 32px}.grid{grid-template-columns:1fr}.form{grid-template-columns:1fr 1fr}.form .btn{grid-column:1/-1}.panel{padding:15px}}
+:root{--bg:#e8eef4;--paper:#fff;--ink:#193047;--muted:#71869a;--edge:#c4d0da;--blue:#2877b8;--green:#16866b;--amber:#e99b10;--purple:#8061bd;--line:#d5dfe7}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif}main{width:min(1120px,94%);margin:28px auto 42px}.head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:18px}.head h1{font-size:clamp(26px,4vw,36px);margin:0}.head p{margin:5px 0 0;color:var(--muted)}a{color:var(--blue);font-weight:700;text-decoration:none}.grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(300px,.8fr);gap:16px;align-items:start}.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 8px 22px #1930470b}.panel h2{font-size:17px;margin:0 0 5px}.caption{font-size:13px;color:var(--muted);line-height:1.6;margin:0 0 12px}.svgbox{overflow:hidden;border-radius:12px;background:#dce5ed}.graph{width:100%;height:auto;display:block}.road{stroke:var(--edge);stroke-width:3;transition:stroke .18s,stroke-width .18s}.road.explored{stroke:var(--purple);stroke-width:4}.road.tree{stroke:var(--green);stroke-width:5}.road.hot{stroke:var(--amber);stroke-width:6;stroke-dasharray:8 5}.path-line{stroke:var(--purple);stroke-width:8;stroke-linecap:round;opacity:.55;pointer-events:none}.node circle{fill:#fff;stroke:#8499ad;stroke-width:2.5;transition:fill .2s,stroke .2s}.node.seen circle{fill:#c8eddf;stroke:var(--green)}.node.frontier circle{stroke:var(--blue);stroke-width:4}.node.current circle{fill:#ffdc91;stroke:#d48808;stroke-width:4}.node.midway circle{fill:#e6ddf8;stroke:var(--purple)}.node-name{font-size:19px;font-weight:800;text-anchor:middle;dominant-baseline:central;fill:var(--ink)}.place{font-size:15px;text-anchor:middle;fill:#7890a5}.start-badge rect{fill:var(--ink)}.start-badge text{fill:white;font-size:11px;font-weight:800;text-anchor:middle;dominant-baseline:central}.cursor{fill:var(--amber);stroke:#fff;stroke-width:4;filter:drop-shadow(0 2px 3px #19304766);pointer-events:none}.legend,.row{display:flex;align-items:center;flex-wrap:wrap;gap:8px 15px}.legend{margin-top:12px;font-size:12px;color:var(--muted)}.legend span{display:inline-flex;align-items:center;gap:5px}.legend i{width:10px;height:10px;border-radius:50%;background:#c8eddf;border:1px solid var(--green)}.legend .kcur{background:#ffdc91;border-color:#d48808}.legend .kfront{background:#fff;border:3px solid var(--blue)}.legend .kpath{width:16px;height:4px;border:0;border-radius:3px;background:var(--purple)}.form{display:grid;grid-template-columns:1fr 1fr auto;gap:9px;align-items:end}.form label{font-size:12px;font-weight:750;color:#526a7e}.form select{display:block;width:100%;margin-top:5px;padding:9px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:inherit}.btn{border:0;border-radius:8px;padding:9px 12px;background:#edf2f6;color:#435a6f;font:inherit;font-size:13px;font-weight:750;cursor:pointer}.btn.primary{background:var(--blue);color:white}.btn:disabled{opacity:.45;cursor:not-allowed}.rule{height:1px;background:#e7edf2;margin:15px 0}.vlabel{font-size:11px;font-weight:800;letter-spacing:.05em;color:var(--muted);margin:12px 0 6px}.tokens{display:flex;flex-wrap:wrap;gap:6px;min-height:29px}.token{display:inline-grid;place-items:center;min-width:29px;height:28px;padding:0 8px;border-radius:7px;background:#eef2f6;color:#52687c;font-size:13px;font-weight:800}.token.head{background:#dcecff;color:#17659b}.token.checked{background:#d9f0e7;color:#12694f}.token.current{outline:2px solid var(--amber)}.empty{color:#a0acb8;font-size:13px;padding:5px 0}.message{min-height:66px;padding:10px 11px;border-radius:9px;background:#f3f7fa;color:#50677c;font-size:13px;line-height:1.65}.controls{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:14px}.controls .btn{font-size:12px;padding:9px 10px}.progress{flex:1 0 100%;height:5px;border-radius:9px;background:#e7edf2;overflow:hidden}.progress i{display:block;height:100%;width:0;background:var(--blue);transition:width .18s}.count{margin-left:auto;color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}.foot{color:var(--muted);font-size:12px;line-height:1.6;margin:15px 1px 0}.section{margin-top:18px}.section h2{font-size:18px;margin:0 0 6px}.doc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}.doc-box{padding:15px;border:1px solid var(--line);border-radius:12px;background:#f7fafc;font-size:13.5px;line-height:1.75;color:#2c4359}.doc-box h3{margin:0 0 8px;font-size:15.5px;color:var(--ink)}.doc-box ul{margin:6px 0 0;padding-left:19px}.doc-box code{background:#e4eef7;padding:1px 6px;border-radius:5px;color:#175a94;font-family:ui-monospace,Consolas,monospace;font-size:12.5px}
+.cmp-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px;background:#fff;border-radius:10px;overflow:hidden;border:1px solid var(--line)}.cmp-table th,.cmp-table td{padding:9px 10px;border:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.6}.cmp-table th{background:#eaf2f9;color:#18456b;font-weight:800}.badge-pill{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:750;background:#dcecff;color:#17659b}.badge-pill.dfs{background:#ede8f8;color:#5e429c}.badge-pill.ok{background:#d9f0e7;color:#12694f}
+.exp-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}.exp-bar select{padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:inherit;font-size:13px}.exp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}.exp-card{padding:15px;border:1px solid var(--line);border-radius:12px;background:#fafcfe}.exp-card h3{margin:0 0 10px;font-size:15.5px;display:flex;justify-content:space-between;align-items:center}.exp-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}.exp-stat{padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:#fff}.exp-stat span{display:block;font-size:11.5px;color:var(--muted)}.exp-stat b{display:block;margin-top:3px;font-size:17px;color:var(--ink)}.exp-detail{font-size:12.5px;line-height:1.7;color:#3d546a;background:#fff;border:1px solid var(--line);border-radius:9px;padding:10px}.exp-summary{margin-top:12px;padding:11px 13px;border-radius:10px;background:#f0f6fb;border:1px solid #d5e4f2;font-size:13px;line-height:1.65;color:#27445e}
+@media(max-width:780px){main{margin:20px auto 32px}.grid,.doc-grid,.exp-grid{grid-template-columns:1fr}.form{grid-template-columns:1fr 1fr}.form .btn{grid-column:1/-1}.panel{padding:15px}.exp-stats{grid-template-columns:1fr}}
 </style>
 </head>
 <body><main>
@@ -21,7 +24,90 @@
 <div class="vlabel">目前步驟</div><div class="message" id="message" aria-live="polite"></div>
 <div class="controls"><button class="btn" id="previous" type="button">← 上一步</button><button class="btn primary" id="next" type="button">下一步 →</button><button class="btn" id="play" type="button">▶ 自動播放</button><button class="btn" id="reset" type="button">↺ 重來</button><span class="count" id="count"></span><div class="progress"><i id="progress"></i></div></div>
 <p class="foot">DFS 顯示遞迴呼叫堆疊，深入後再回溯；BFS 顯示先進先出的佇列，先探索同一層。方向鍵 ←／→ 可回退或前進，空白鍵可播放／暫停。</p>
-</aside></div></main>
+</aside></div>
+
+<section class="panel section" aria-labelledby="exp-title">
+  <h2 id="exp-title">同起點對照實驗：BFS vs DFS</h2>
+  <p class="caption" style="margin-bottom:0">對同一張校園圖（<i>V</i> = 6 個節點、<i>E</i> = 9 條無向邊）以相同起點同時執行 BFS 與 DFS，直接比較走訪順序、生成樹深度、佇列／堆疊最大暫存量與邊檢查次數。</p>
+  <div class="exp-bar">
+    <label style="font-size:13px;font-weight:750;color:#435a6f">選擇實驗起點：
+      <select id="exp-start">
+        <option value="A">起點 A（校門）</option>
+        <option value="B">起點 B（圖書館）</option>
+        <option value="C">起點 C（餐廳）</option>
+        <option value="D">起點 D（系館）</option>
+        <option value="E">起點 E（宿舍）</option>
+        <option value="F">起點 F（體育館）</option>
+      </select>
+    </label>
+    <button class="btn primary" type="button" id="exp-run">執行對照實驗</button>
+    <button class="btn" type="button" id="exp-preset-a">實驗 1：起點 A（順序相同但樹不同）</button>
+    <button class="btn" type="button" id="exp-preset-d">實驗 2：起點 D（順序與深度皆不同）</button>
+  </div>
+  <div class="exp-grid">
+    <div class="exp-card">
+      <h3>BFS（廣度優先搜尋）<span class="badge-pill">Queue · FIFO</span></h3>
+      <div class="exp-stats">
+        <div class="exp-stat"><span>最遠深度（步數）</span><b id="exp-bfs-depth">-</b></div>
+        <div class="exp-stat"><span>最大佇列長度</span><b id="exp-bfs-peak">-</b></div>
+        <div class="exp-stat"><span>邊檢查總次數</span><b id="exp-bfs-checks">-</b></div>
+      </div>
+      <div class="exp-detail" id="exp-bfs-detail">尚未執行</div>
+    </div>
+    <div class="exp-card">
+      <h3>DFS（深度優先搜尋）<span class="badge-pill dfs">Call Stack · LIFO</span></h3>
+      <div class="exp-stats">
+        <div class="exp-stat"><span>最大遞迴深度</span><b id="exp-dfs-depth">-</b></div>
+        <div class="exp-stat"><span>最大堆疊高度</span><b id="exp-dfs-peak">-</b></div>
+        <div class="exp-stat"><span>邊檢查總次數</span><b id="exp-dfs-checks">-</b></div>
+      </div>
+      <div class="exp-detail" id="exp-dfs-detail">尚未執行</div>
+    </div>
+  </div>
+  <div class="exp-summary" id="exp-summary"></div>
+</section>
+
+<section class="panel section" aria-labelledby="doc-title">
+  <h2 id="doc-title">基本說明、完整論述與實作心得</h2>
+  <p class="caption" style="margin-bottom:0">統整 DFS 與 BFS 的資料結構選擇、<code>visited</code> 標記時機、時間／空間複雜度分析以及從對照實驗觀察到的重點。</p>
+  <div class="doc-grid">
+    <div class="doc-box">
+      <h3>1. 基本說明：BFS 與 DFS 的運作核心</h3>
+      <ul>
+        <li><strong>BFS（廣度優先搜尋）</strong>：採用先進先出（FIFO）的 <strong>佇列（Queue）</strong>，先將起點的所有相鄰節點都探索完，才往下一層推進。在無權重圖中，第一次到達某個節點時走過的邊數就是<strong>最短路徑長度（最少轉乘／最少步數）</strong>。</li>
+        <li><strong>DFS（深度優先搜尋）</strong>：採用後進先出（LIFO）的 <strong>呼叫堆疊（Call Stack）</strong>，沿著單一條路盡量往深處鑽，直到沒有未拜訪的鄰居才回溯（Backtrack）換下一條分支；常見於找連通分量、偵測環（Cycle）、拓撲排序或路徑窮舉。</li>
+      </ul>
+    </div>
+    <div class="doc-box">
+      <h3>2. 關鍵細節：為何兩者 <code>visited</code> 標記時機不同？</h3>
+      <ul>
+        <li><strong>BFS 必須「入隊當下」就標記 <code>seen</code></strong>：觀察上方程式第 40 行，如果等到節點從佇列前端取出（<code>shift()</code>）時才標記，同一層其他鄰居會重複把尚未取出的節點再次塞進佇列，造成重複拜訪與額外時間／空間浪費。</li>
+        <li><strong>DFS 在「進入遞迴函式」時標記 <code>seen</code></strong>：因為一次只沿單一路徑深入，只要進入 <code>dfs(u)</code> 立即標記，後續遇到連回祖先或已走訪節點的邊就會在 <code>if (seen.has(v))</code> 跳過，避免無向圖來回打轉形成無窮遞迴。</li>
+      </ul>
+    </div>
+    <div class="doc-box">
+      <h3>3. 完整論述：時間與空間複雜度比較</h3>
+      <table class="cmp-table">
+        <tr><th>比較項目</th><th>BFS（佇列）</th><th>DFS（遞迴／堆疊）</th></tr>
+        <tr><td>鄰接串列時間複雜度</td><td><code>O(V + E)</code></td><td><code>O(V + E)</code></td></tr>
+        <tr><td>鄰接矩陣時間複雜度</td><td><code>O(V²)</code></td><td><code>O(V²)</code></td></tr>
+        <tr><td>額外空間複雜度</td><td><code>O(V)</code>（寬度決定佇列大小）</td><td><code>O(V)</code>（深度決定堆疊高度）</td></tr>
+        <tr><td>生成樹性質（連通圖）</td><td>最短路徑樹（<code>V - 1</code> 條邊）</td><td>深度優先生成樹（<code>V - 1</code> 條邊）</td></tr>
+        <tr><td>無權重最短路徑</td><td><span class="badge-pill ok">保證找到</span></td><td><span class="badge-pill dfs">不保證最短</span></td></tr>
+      </table>
+      <p style="margin:8px 0 0">本頁面採用鄰接串列（<code>graph</code> 物件），每個節點最多進出待辦結構一次（<code>O(V)</code>），無向圖 <code>9</code> 條邊在兩端點各檢查一次共 <code>2E = 18</code> 次，因此兩者時間皆為 <code>O(V + E)</code>。</p>
+    </div>
+    <div class="doc-box">
+      <h3>4. 實驗觀察與實作心得</h3>
+      <ul>
+        <li><strong>「走訪順序一樣」不代表「走的樹一樣」</strong>：用上方的實驗 1（起點 <code>A</code>）可以看到，BFS 和 DFS 碰巧都得出 <code>A → B → C → D → E → F</code>，但 BFS 走的樹邊是 <code>A-B, A-C, B-D, C-E, D-F</code>（到 <code>F</code> 只要 <code>3</code> 步），DFS 則是沿著一條鏈走到最底 <code>A-B-C-D-E-F</code>（深度達 <code>5</code>）。</li>
+        <li><strong>換起點就看出分歧</strong>：點選實驗 2（起點 <code>D</code>）時，BFS 先把相鄰的 <code>B, C, E, F</code> 全掃完才去 <code>A</code>（最遠深度 <code>2</code>，佇列高峰一次存 <code>4</code> 個節點）；DFS 卻先鑽進 <code>D → B → A</code> 再回頭走 <code>C → E → F</code>（遞迴深度達 <code>5</code>、堆疊高峰 <code>6</code> 層）。</li>
+        <li><strong>實務選擇體會</strong>：無論 BFS 或 DFS，實驗裡邊檢查總數都是 <code>18</code> 次（符合 <code>2E</code>），差別只在記憶體高峰落在「最寬那一層」還是「最深那一條路」，以及題目需不需要保證最短步數。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
 <script>
 const graph={A:['B','C'],B:['A','C','D'],C:['A','B','D','E'],D:['B','C','E','F'],E:['C','D','F'],F:['D','E']};
 const coords={A:[60,170],B:[210,55],C:[210,285],D:[390,55],E:[390,285],F:[540,170]};
@@ -67,5 +153,52 @@ function stepBack(){stopPlay();if(frameIndex>0)showFrame(frameIndex-1)}
 function resetRun(){stopPlay();showFrame(0,false)}
 function applySettings(){stopPlay();frames=createFrames();cursorNode=$('start').value;const [x,y]=coords[cursorNode];$('cursor').setAttribute('cx',x);$('cursor').setAttribute('cy',y);$('cursor').setAttribute('visibility','visible');$('start-badge').setAttribute('transform',`translate(${x+27} ${y-26})`);$('start-badge').setAttribute('visibility','visible');showFrame(0,false)}
 function togglePlay(){if(timer){stopPlay();return}if(frameIndex>=frames.length-1)showFrame(0,false);$('play').textContent='❚❚ 暫停';timer=setInterval(()=>{if(frameIndex>=frames.length-1){stopPlay();return}showFrame(frameIndex+1)},1050)}
-$('settings').addEventListener('submit',e=>{e.preventDefault();applySettings()});$('next').addEventListener('click',stepForward);$('previous').addEventListener('click',stepBack);$('play').addEventListener('click',togglePlay);$('reset').addEventListener('click',resetRun);document.addEventListener('keydown',e=>{if(['INPUT','TEXTAREA','SELECT','BUTTON'].includes(e.target.tagName))return;if(e.key==='ArrowRight'){e.preventDefault();stepForward()}else if(e.key==='ArrowLeft'){e.preventDefault();stepBack()}else if(e.key===' '){e.preventDefault();togglePlay()}});applySettings();
+$('settings').addEventListener('submit',e=>{e.preventDefault();applySettings()});$('next').addEventListener('click',stepForward);$('previous').addEventListener('click',stepBack);$('play').addEventListener('click',togglePlay);$('reset').addEventListener('click',resetRun);document.addEventListener('keydown',e=>{if(['INPUT','TEXTAREA','SELECT','BUTTON'].includes(e.target.tagName))return;if(e.key==='ArrowRight'){e.preventDefault();stepForward()}else if(e.key==='ArrowLeft'){e.preventDefault();stepBack()}else if(e.key===' '){e.preventDefault();togglePlay()}});function runExperiment(startNode){
+ const bfsSeen=new Set([startNode]),bfsQ=[startNode],bfsOrder=[],bfsTree=[],bfsDist={[startNode]:0};
+ let bfsChecks=0,bfsPeak=1;
+ while(bfsQ.length){
+  const u=bfsQ.shift();bfsOrder.push(u);
+  for(const v of graph[u].slice().sort()){
+   bfsChecks+=1;
+   if(bfsSeen.has(v))continue;
+   bfsSeen.add(v);bfsDist[v]=bfsDist[u]+1;bfsTree.push(`${u}-${v}`);bfsQ.push(v);
+   if(bfsQ.length>bfsPeak)bfsPeak=bfsQ.length;
+  }
+ }
+ const bfsDepth=Math.max(...Object.values(bfsDist));
+
+ const dfsSeen=new Set(),dfsOrder=[],dfsTree=[];
+ let dfsChecks=0,dfsPeak=0,dfsMaxDepth=0;
+ function expDfs(u,depth,stackLen){
+  dfsSeen.add(u);dfsOrder.push(u);
+  if(stackLen>dfsPeak)dfsPeak=stackLen;
+  if(depth>dfsMaxDepth)dfsMaxDepth=depth;
+  for(const v of graph[u].slice().sort()){
+   dfsChecks+=1;
+   if(dfsSeen.has(v))continue;
+   dfsTree.push(`${u}-${v}`);expDfs(v,depth+1,stackLen+1);
+  }
+ }
+ expDfs(startNode,0,1);
+
+ $('exp-bfs-depth').textContent=`${bfsDepth} 步`;
+ $('exp-bfs-peak').textContent=`${bfsPeak} 個`;
+ $('exp-bfs-checks').textContent=`${bfsChecks} 次`;
+ $('exp-bfs-detail').innerHTML=`<b>走訪順序：</b>${bfsOrder.join(' → ')}<br><b>生成樹邊（${bfsTree.length} 條）：</b>${bfsTree.join('、')}`;
+
+ $('exp-dfs-depth').textContent=`${dfsMaxDepth} 層`;
+ $('exp-dfs-peak').textContent=`${dfsPeak} 層`;
+ $('exp-dfs-checks').textContent=`${dfsChecks} 次`;
+ $('exp-dfs-detail').innerHTML=`<b>走訪順序：</b>${dfsOrder.join(' → ')}<br><b>生成樹邊（${dfsTree.length} 條）：</b>${dfsTree.join('、')}`;
+
+ const sameOrder=bfsOrder.join('')===dfsOrder.join('');
+ $('exp-summary').innerHTML=`<b>對照觀察（起點 ${startNode}）：</b>兩者皆檢查 <b>${bfsChecks}</b> 次邊（無向圖 2E = 18）並產生 <b>${bfsTree.length}</b> 條生成樹邊（V - 1 = 5）；${sameOrder?'雖然走訪順序剛好相同，但 BFS 生成樹深度為 '+bfsDepth+' 步，明顯淺於 DFS 的 '+dfsMaxDepth+' 層！':'兩者走訪順序與生成樹結構明顯不同：BFS 最遠僅 '+bfsDepth+' 步，而 DFS 深入至 '+dfsMaxDepth+' 層。'}`;
+}
+
+$('exp-run').addEventListener('click',()=>runExperiment($('exp-start').value));
+$('exp-preset-a').addEventListener('click',()=>{$('exp-start').value='A';runExperiment('A');$('algorithm').value='BFS';$('start').value='A';applySettings()});
+$('exp-preset-d').addEventListener('click',()=>{$('exp-start').value='D';runExperiment('D');$('algorithm').value='DFS';$('start').value='D';applySettings()});
+
+applySettings();
+runExperiment('A');
 </script></body></html>
