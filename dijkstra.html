@@ -75,8 +75,10 @@
     .source p{color:var(--muted);font-size:13px;line-height:1.7}
     .source a{color:var(--blue);font-weight:750}
     .source pre{overflow:auto;padding:14px;border-radius:10px;background:#172b3b;color:#e3edf5;font-size:12px;line-height:1.7}
+    .doc-panel{margin-top:16px}.doc-panel h2{font-size:18px;margin:0 0 6px}.doc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}.doc-box{min-width:0;padding:15px;border:1px solid var(--line);border-radius:12px;background:#f8fbfd;font-size:13.5px;line-height:1.75;color:#2c4359}.doc-box h3{margin:0 0 8px;font-size:15.5px;color:var(--ink)}.doc-box ul{margin:6px 0 0;padding-left:19px}.doc-box code{background:#e4eef7;padding:1px 6px;border-radius:5px;color:#1b5c93;font-family:ui-monospace,Consolas,monospace;font-size:12.5px}
+    .cmp-table{width:100%;table-layout:auto;border-collapse:collapse;margin-top:10px;font-size:13px;background:#fff;border-radius:10px;overflow:hidden;border:1px solid var(--line)}.cmp-table th,.cmp-table td{padding:9px 10px;border:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.6;white-space:normal;word-break:break-word}.cmp-table th{background:#e8f1f8;color:#17476e;font-weight:800}.tag-ok{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:750;background:#d9f0e7;color:#08795f}.tag-warn{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:750;background:#fff0d1;color:#9b5c00}
     @media(max-width:1250px){.layout{grid-template-columns:minmax(0,1.45fr) minmax(310px,.85fr)}.explanation{grid-column:1/-1}}
-    @media(max-width:820px){main{margin:22px auto}.layout{grid-template-columns:1fr}.graph{min-width:520px}}
+    @media(max-width:820px){main{margin:22px auto}.layout,.doc-grid{grid-template-columns:1fr}.graph{min-width:520px}}
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
   </style>
 </head>
@@ -156,6 +158,47 @@
         <div class="example">本例到 5：經過 3 的路徑是 6 + 3 = 9；經過 4 則是 5 + 6 = 11。雖然 dist[4] = 5 較小，但完整路徑較長，所以 dist[5] = 9，路徑為 0 → 1 → 3 → 5。</div>
       </aside>
     </div>
+    <section class="panel doc-panel" aria-labelledby="doc-title">
+      <h2 id="doc-title">完整說明：正確性證明、複雜度、與 BFS 比較及實作心得</h2>
+      <p class="caption" style="margin-bottom:0">整理 Dijkstra 為什麼保證正確（含非負邊權的前提）、時間與空間複雜度分析、與 BFS 最短路徑的差異比較，以及實際逐步演練的心得觀察。</p>
+      <div class="doc-grid">
+        <div class="doc-box">
+          <h3>1. 為什麼 Dijkstra 保證正確？（非負邊權前提）</h3>
+          <ul>
+            <li><strong>貪婪定案的數學依據（反證法）</strong>：當最小堆彈出當前未定案節點中距離最小的 <code>u</code> 時，假設還存在一條更短的路到 <code>u</code>，則該路徑必定要先跨出「已定案集合 <i>S</i>」到達某個邊界節點 <code>x</code>。因為前面所有邊權重皆為 <strong>非負數（w ≥ 0）</strong>，整條路徑總長必然 <code>≥ dist[x]</code>；又因 <code>u</code> 是堆中最小值（<code>dist[u] ≤ dist[x]</code>），不可能出現更短路，故 <code>dist[u]</code> 此刻即為真正最短距離。</li>
+            <li><strong>為什麼不能有負權邊</strong>：若後續存在負權邊，從較遠的節點繞進來反而可能把總距離拉低，破壞「路徑隨步數單調不減」的前提，使先前定案的距離失效（含負權邊的圖須改用 Bellman-Ford <code>O(VE)</code>）。</li>
+          </ul>
+        </div>
+        <div class="doc-box">
+          <h3>2. 時間與空間複雜度（<i>V</i> 個頂點、<i>E</i> 條邊）</h3>
+          <table class="cmp-table">
+            <tr><th>實作版本</th><th>時間複雜度</th><th>空間複雜度</th><th>適用情境</th></tr>
+            <tr><td>鄰接串列 + 最小堆（本網頁／C++ 惰性刪除）</td><td><code>O((V + E) log V)</code><br><small style="color:var(--muted)">（堆最多存 <code>E</code> 筆舊票，單次出入 <code>O(log E) = O(log V)</code>）</small></td><td><code>O(V + E)</code></td><td><strong>稀疏圖</strong>、一般帶權圖（標準首選）</td></tr>
+            <tr><td>陣列線性找最小 <code>dist[]</code>（不用 Heap）</td><td><code>O(V²)</code></td><td><code>O(V + E)</code>（或鄰接矩陣 <code>O(V²)</code>）</td><td>邊數接近 <code>V²</code> 的<strong>稠密圖</strong></td></tr>
+          </table>
+          <p style="margin:8px 0 0">本程式使用 <code>if (currentDist !== dist[node]) continue;</code> 跳過過期條目（Lazy Deletion），不需實作複雜的 <code>decreaseKey</code>，仍可保持 <code>O((V + E) log V)</code>。</p>
+        </div>
+        <div class="doc-box">
+          <h3>3. Dijkstra 與 BFS 的完整比較（為何不能只用 BFS？）</h3>
+          <table class="cmp-table">
+            <tr><th>比較項目</th><th>BFS（廣度優先搜尋）</th><th>Dijkstra 演算法</th></tr>
+            <tr><td>待辦結構</td><td><code>Queue</code>（先進先出 FIFO）</td><td><code>Min-Heap / priority_queue</code>（最小累計距離優先）</td></tr>
+            <tr><td>最佳化目標</td><td><strong>最少邊數（最少步數）</strong></td><td><strong>最小總權重</strong></td></tr>
+            <tr><td>適用邊權重</td><td>無權重圖（或所有邊權重相同）</td><td><span class="tag-ok">非負加權圖（w ≥ 0）</span></td></tr>
+            <tr><td>時間複雜度</td><td><code>O(V + E)</code></td><td><code>O((V + E) log V)</code></td></tr>
+          </table>
+          <p style="margin:8px 0 0"><strong>本圖直接反例：</strong>從 <code>0</code> 到 <code>2</code>，直接走 <code>0 → 2</code> 只要 <strong>1 條邊</strong>（BFS 會先選它），但權重是 <code>5</code>；繞道 <code>0 → 1 → 2</code> 要 <strong>2 條邊</strong>，總權重卻只有 <code>2 + 1 = 3</code>。同樣地，到終點 <code>5</code> 走 <code>0 → 2 → 4 → 5</code> 也是 <code>3</code> 條邊但總重 <code>13</code>，不如 <code>0 → 1 → 3 → 5</code> 的總重 <code>9</code>。</p>
+        </div>
+        <div class="doc-box">
+          <h3>4. 逐步演練觀察與實作心得</h3>
+          <ul>
+            <li><strong>親眼看到過期條目（Lazy Deletion）的作用</strong>：一開始邊 <code>0 ↔ 2</code> 把 <code>(5, 2)</code> 推進最小堆，接著節點 <code>1</code> 把 <code>dist[2]</code> 更新成 <code>3</code> 並推入 <code>(3, 2)</code>；當 <code>(3, 2)</code> 定案後，舊的 <code>(5, 2)</code> 後來被彈出時就會因為 <code>5 !== dist[2]</code> 被安全跳過（同樣到 <code>5</code> 時 <code>(11, 5)</code> 也會被跳過）。</li>
+            <li><strong>「先定案的點」不一定是終點前最後一站</strong>：演練中節點 <code>4</code>（<code>dist[4] = 5</code>）比節點 <code>3</code>（<code>dist[3] = 6</code>）更早定案，但 <code>4 → 5</code> 權重高達 <code>6</code>（<code>5 + 6 = 11</code>），最後反而是比較晚定案的節點 <code>3</code> 靠 <code>3 → 5</code> 權重 <code>3</code> 把終點距離刷新成 <code>9</code>，體會到不能提早把 <code>dist[4]</code> 當成到 <code>5</code> 的最佳中繼點。</li>
+            <li><strong>從 BFS 到 Dijkstra 的連結</strong>：可以把 Dijkstra 看成把 BFS 的 FIFO 佇列換成依「累計距離」排序的 Min-Heap——當所有邊權重都等於 <code>1</code> 時，最小堆彈出的順序就會退化成跟 BFS 一模一樣的層序走訪。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
     <details class="panel source">
       <summary>C++ 原始碼與編譯方式</summary>
       <p>完整程式使用鄰接串列 vector&lt;vector&lt;pair&lt;int,int&gt;&gt;&gt;、priority_queue 搭配 greater&lt;&gt; 最小堆，並用 parent[] 還原路徑。</p>
