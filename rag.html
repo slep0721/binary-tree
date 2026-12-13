@@ -21,7 +21,9 @@
     .results-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:3px 0 10px}.results-head h2{margin:0;font-size:15px}.results-head span{color:var(--muted);font-size:10px}.result-list{display:grid;gap:9px}.result{padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:#fff}.result-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.rank{display:flex;align-items:center;gap:7px;color:#526078;font-size:11px;font-weight:800}.rank-mark{display:grid;place-items:center;width:21px;height:21px;border-radius:7px;background:var(--primary-soft);color:var(--primary);font-size:10px}.score{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:10px}.score-track{width:76px;height:5px;overflow:hidden;border-radius:9px;background:#edf0f6}.score-fill{height:100%;border-radius:inherit;background:var(--teal)}.result-q{margin-top:9px;font-size:12px;font-weight:760;line-height:1.6}.result-a{margin-top:5px;color:#526078;font-size:11px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}.result-source{margin-top:8px;color:var(--primary);font-size:10px}.results-empty{padding:15px;border:1px dashed var(--line);border-radius:11px;color:var(--muted);font-size:12px;line-height:1.7}
     .note{padding:12px 14px;border:1px solid #f2dfb1;border-radius:11px;background:var(--amber-soft);color:#775216;font-size:11px;line-height:1.7}.note b{font-weight:800}.footnote{margin:17px 2px 0;color:#929caf;font-size:10px;line-height:1.7;text-align:center}
     .rag-guide{margin-top:18px;padding:22px}.guide-heading{max-width:760px;margin-bottom:18px}.guide-heading .eyebrow{margin-bottom:8px}.guide-heading h2{margin:0 0 7px;font-size:20px}.guide-heading p{margin:0;color:var(--muted);font-size:12px;line-height:1.75}.guide-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.guide-step{min-height:152px;padding:14px;border:1px solid var(--line);border-radius:13px;background:#fcfdff}.guide-step-num{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--primary-soft);color:var(--primary);font-size:11px;font-weight:850}.guide-step h3{margin:11px 0 6px;font-size:13px}.guide-step p{margin:0;color:var(--muted);font-size:11px;line-height:1.7}.guide-example{margin-top:13px;padding:14px;border:1px solid #d7e9e5;border-radius:12px;background:#f7fcfa}.guide-example-title{margin-bottom:9px;color:var(--teal);font-size:11px;font-weight:850}.guide-example-flow{display:flex;align-items:center;flex-wrap:wrap;gap:8px;color:#35415a;font-size:12px;line-height:1.7}.guide-example-flow span{padding:7px 10px;border-radius:9px;background:#fff}.guide-example-flow .arrow{padding:0;background:transparent;color:#93a1b2;font-size:16px}.guide-caveat{margin:12px 0 0;padding:11px 13px;border-radius:10px;background:#f3f5fa;color:var(--muted);font-size:11px;line-height:1.7}.guide-caveat b{color:#35415a}
-    @media(max-width:850px){.layout{grid-template-columns:1fr}.column:first-child{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.column:first-child .card:first-child{grid-row:span 2}}
+    .prompt-card{padding:0;overflow:hidden}.prompt-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 18px;border-bottom:1px solid var(--line);background:#fbfcff}.prompt-title{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:820}.prompt-badge{padding:3px 8px;border-radius:999px;background:var(--primary-soft);color:var(--primary);font-size:10px;font-weight:800}.copy-btn{padding:6px 10px;font-size:11px;border-radius:8px}.prompt-pre{margin:0;padding:15px 18px;max-height:290px;overflow:auto;background:#fcfdff;color:#2e3a52;font:12px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}.prompt-pre.placeholder{color:#9aa4b6;font-family:inherit}
+    .tech-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}.tech-box{min-width:0;padding:15px;border:1px solid var(--line);border-radius:13px;background:#fcfdff;font-size:12px;line-height:1.75;color:#35415a}.tech-box h3{margin:0 0 8px;font-size:14px;color:var(--ink)}.tech-box ul{margin:6px 0 0;padding-left:18px}.tech-box code{background:var(--primary-soft);padding:1px 5px;border-radius:4px;color:var(--primary);font-family:ui-monospace,Consolas,monospace;font-size:11.5px}.tech-table{width:100%;border-collapse:collapse;margin-top:8px;font-size:12px;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}.tech-table th,.tech-table td{padding:7px 9px;border:1px solid var(--line);text-align:left;vertical-align:top;line-height:1.55;white-space:normal;word-break:break-word}.tech-table th{background:#f2f4ff;color:var(--primary);font-weight:800}
+    @media(max-width:850px){.layout{grid-template-columns:1fr}.column:first-child{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.column:first-child .card:first-child{grid-row:span 2}.tech-grid{grid-template-columns:1fr}}
     @media(max-width:850px){.guide-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:600px){main{width:92%;margin:20px auto 36px}.topbar{margin-bottom:21px}.brand{display:none}.hero{display:block}.privacy{max-width:none;margin-top:14px}.column:first-child{grid-template-columns:1fr}.column:first-child .card:first-child{grid-row:auto}.card{padding:17px}.query-row{grid-template-columns:1fr}.query-row button{width:100%}.pipeline{grid-template-columns:repeat(2,1fr)}.pipe-step:nth-child(2):after{display:none}.query-options{align-items:flex-start;flex-direction:column}.rag-guide{padding:17px}.guide-grid{grid-template-columns:1fr}.guide-step{min-height:0}.guide-example-flow{align-items:stretch;flex-direction:column}.guide-example-flow .arrow{transform:rotate(90deg);align-self:center}}
     @media(max-width:600px){.topbar{align-items:flex-start}.page-nav{width:100%;align-items:flex-start;flex-direction:column}.page-nav select{width:100%;max-width:100%}}
@@ -83,6 +85,8 @@
                 <button class="secondary" id="append-import" type="button">追加資料</button>
                 <button class="quiet" id="replace-import" type="button">取代目前資料</button>
               </div>
+              <button class="secondary wide" id="import-personal" type="button" style="margin-top:9px">匯入個人點餐經驗問答（6 筆）</button>
+              <p class="helper">也可以下載 <a href="./rag-custom-qa.json" download>rag-custom-qa.json</a> 後用下方選檔匯入。</p>
               <label for="import-file">或選擇檔案</label>
               <input id="import-file" type="file" accept=".json,.jsonl,.txt,application/json,text/plain">
               <p class="message" id="import-message" aria-live="polite"></p>
@@ -100,6 +104,7 @@
           </div>
           <div class="form-actions">
             <button class="quiet" id="export-data" type="button" disabled>匯出 JSON</button>
+            <button class="quiet" id="restore-seed" type="button">恢復預設</button>
             <button class="danger" id="clear-data" type="button" disabled>清空</button>
           </div>
           <p class="message" id="kb-message" aria-live="polite"></p>
@@ -133,7 +138,7 @@
           <div class="pipe-step"><span class="pipe-num">STEP 01</span><b>整理菜單</b><span>品項、價格與供應資訊</span></div>
           <div class="pipe-step"><span class="pipe-num">STEP 02</span><b>建立索引</b><span>斷詞後計算 BM25 權重</span></div>
           <div class="pipe-step"><span class="pipe-num">STEP 03</span><b>檢索品項</b><span>依問題與價格條件排序</span></div>
-          <div class="pipe-step"><span class="pipe-num">STEP 04</span><b>附上依據</b><span>呈現參考價與資料來源</span></div>
+          <div class="pipe-step"><span class="pipe-num">STEP 04</span><b>組提示詞與回答</b><span>結合規則、檢索與依據</span></div>
         </section>
 
         <section class="card answer-card" aria-live="polite">
@@ -149,6 +154,14 @@
             <div class="price-total"><span id="price-total-label">試算總價</span><strong id="price-total"></strong></div>
             <p class="price-note" id="price-note"></p>
           </section>
+        </section>
+
+        <section class="card prompt-card" id="prompt-card" aria-labelledby="prompt-title">
+          <div class="prompt-head">
+            <div class="prompt-title"><span id="prompt-title">組提示詞（Assembled Prompt）</span><span class="prompt-badge" id="prompt-mode">等待提問</span></div>
+            <button class="quiet copy-btn" id="copy-prompt" type="button" disabled>複製提示詞</button>
+          </div>
+          <pre class="prompt-pre placeholder" id="prompt-preview">提出問題後，這裡會把「系統規則 ＋ 檢索到的前 k 筆參考資料 ＋ 使用者問題」組成完整提示詞，方便對照 RAG 流程。</pre>
         </section>
 
         <section class="card">
@@ -199,7 +212,42 @@
           <span>回答：列出價格、套餐估算與門市價差提醒</span>
         </div>
       </div>
-      <p class="guide-caveat"><b>本頁的回答方式：</b>一般 RAG 可以把檢索到的資料交給生成式語言模型整合答案；這個 GitHub Pages 示範不連接外部 AI，會直接引用最相關的菜單資料，並用價格規則處理預算問題。因此答案可依據資料核對，但不會像大型語言模型一樣自由改寫或綜合多筆資訊。</p>
+      <p class="guide-caveat"><b>本頁的回答方式：</b>一般 RAG 可以把檢索到的資料交給生成式語言模型整合答案；這個 GitHub Pages 示範不連接外部 AI，會直接引用最相關的菜單資料，並用價格規則處理預算問題與總價試算，同時在上方呈現「組提示詞（Assembled Prompt）」的結果。</p>
+      <div class="tech-grid">
+        <div class="tech-box">
+          <h3>1. 資料結構與 BM25 索引實作</h3>
+          <ul>
+            <li><strong>中文斷詞與雙字元切分</strong>：使用瀏覽器 <code>Intl.Segmenter</code>（搭配 CJK Bigram 與停用詞過濾），並以 <code>Map</code> 儲存每份文件的詞頻（TF）與全庫文件頻率（DF），對應雜湊表查詢概念。</li>
+            <li><strong>BM25 權重與時間複雜度</strong>：設問答總數為 <i>N</i>、平均詞數為 <i>L</i>、查詢詞數為 <i>Q</i>；建索引 <code>rebuildIndex()</code> 為 <code>O(N · L)</code>，單次檢索 <code>retrieve()</code> 計分與排序為 <code>O(N · Q + N log N)</code>。</li>
+            <li><strong>欄位加權</strong>：題目詞彙權重設為 2 倍（<code>k1 = 1.35</code> 控制詞頻飽和、<code>b = 0.72</code> 正規化長度），讓「問品項名」能精準命中。</li>
+          </ul>
+        </div>
+        <div class="tech-box">
+          <h3>2. 門檻調校、分數差距與屬性詞防護</h3>
+          <table class="tech-table">
+            <tr><th>防護機制</th><th>判斷條件</th><th>處理方式</th></tr>
+            <tr><td><strong>相關度門檻</strong></td><td><code>relevance &lt; 35%</code>（由原 13% 實測調高）</td><td>拒答，避免無關或跨品牌詞彙誤命中</td></tr>
+            <tr><td><strong>前兩名分數差距</strong></td><td><code>relevance &lt; 50%</code> 且前兩名差距 <code>&lt; 8%</code></td><td>判定模糊低信心，請使用者補充或換個問法</td></tr>
+            <tr><td><strong>屬性詞檢查</strong></td><td>問 <code>熱量 / 卡路里 / 大卡 / 過敏原 / 成分</code> 但答案未提及</td><td>回答「<strong>資料未提及</strong>」，不硬套價格</td></tr>
+          </table>
+        </div>
+        <div class="tech-box">
+          <h3>3. 混合架構與「組提示詞」流程</h3>
+          <ul>
+            <li><strong>為何純 BM25 不夠</strong>：遇到「200 元以內套餐」這類數值不等式，或「2 個大麥克＋1 份中薯總共多少」的算術加總，純文字相似度無法算對金額。</li>
+            <li><strong>回答與試算一致性</strong>：偵測到總價意圖時，上方「參考回答」會直接摘要品項小計與總額，與下方價格試算表保持完全一致。</li>
+            <li><strong>組提示詞呈現</strong>：每次詢問皆將「系統規則 ＋ 前 k 筆檢索上下文 ＋ 使用者問題」組裝顯示，完整呈現 RAG 交給 LLM 前的輸入結構。</li>
+          </ul>
+        </div>
+        <div class="tech-box">
+          <h3>4. 依教授建議改進與實作心得</h3>
+          <ul>
+            <li><strong>補齊個人整理點餐經驗問答</strong>：整理 6 筆甜心卡、薯條去鹽、10:30 早餐切換、點餐機載具與百元飽足攻略於 <code>rag-custom-qa.json</code>，支援一鍵匯入並自動排除重複題目。</li>
+            <li><strong>對「資料沒有」題型的實測體會</strong>：實測發現原本 13% 門檻確實太寬（例如跨品牌「摩斯漢堡紅茶多少錢」僅因「紅茶」就達到 33% 相關度）；將門檻調高至 35% 並加上他牌防護、前兩名差距判斷與屬性詞檢查後，問「大麥克有幾大卡」會正確回答資料未提及，也不會誤報價格。</li>
+            <li><strong>順便修正操作細節</strong>：修正搜尋框為空時新增或刪除知識庫誤跳「沒有找到依據」的問題，並加上「恢復預設」按鈕方便重複測試。</li>
+          </ul>
+        </div>
+      </div>
     </section>
     <p class="footnote">資料來源：
       <a href="https://www.mcdonalds.com/tw/zh-tw/full-menu.html" target="_blank" rel="noopener">麥當勞台灣官方菜單</a> ·
@@ -217,9 +265,54 @@
     const STORAGE_KEY = 'binary-tree-rag-mcdonalds-20261113';
     const BM25_K1 = 1.35;
     const BM25_B = 0.72;
-    const MIN_RELEVANCE = 0.13;
+    const MIN_RELEVANCE = 0.35;
+    const AMBIGUOUS_RELEVANCE = 0.50;
+    const MIN_SCORE_GAP = 0.08;
+    const OTHER_BRANDS_RE = /肯德基|kfc|摩斯|mos|漢堡王|burger\s*king|頂呱呱|丹丹|拿坡里|星巴克|starbucks|路易莎|louisa|必勝客|達美樂|subway|7-11|7-eleven|全家|萊爾富|ok超商|胖老爹|繼光香香雞/i;
     const DATA_AS_OF = '2026/11/13';
     const PRICE_SOURCE = '麥當勞官方菜單＋2026公開門市價格整理';
+
+    const ATTRIBUTE_GROUPS = [
+      { label: '熱量／卡路里', queryRe: /熱量|卡路里|大卡|kcal/i, answerRe: /熱量|卡路里|大卡|kcal/i },
+      { label: '營養成分（蛋白質／脂肪／碳水／鈉／糖）', queryRe: /營養標示|營養成分|蛋白質|脂肪|碳水|鈉含量|含鈉|糖分|熱量表/i, answerRe: /營養標示|營養成分|蛋白質|脂肪|碳水|鈉|糖分/i },
+      { label: '過敏原', queryRe: /過敏原|過敏|麩質|甲殼|花生|堅果/i, answerRe: /過敏原|過敏|麩質|甲殼|花生|堅果/i },
+      { label: '成分／原料／產地', queryRe: /成分|成份|原料|產地|來源地|產自/i, answerRe: /成分|成份|原料|產地|來源地/i },
+      { label: '素食／飲食禁忌標示', queryRe: /素食|全素|蛋奶素|五辛素|植物五辛|清真|halal/i, answerRe: /素食|全素|蛋奶素|五辛素|清真|halal/i },
+      { label: '門市 WiFi／停車／電話／地址', queryRe: /wifi|無線網路|密碼|停車|電話|地址|幾號店/i, answerRe: /wifi|無線網路|密碼|停車|電話|地址/i }
+    ];
+
+    const PERSONAL_QA = [
+      {
+        question: '甜心卡買A送B怎麼點最划算？可以跟1+1星級點一起使用嗎？',
+        answer: '甜心卡是買指定 A 區商品送 B 區指定飲品或點心。個人點餐經驗最常搭「大薯（NT$66）送中杯可樂／無糖綠茶」或「4 塊麥克鷄塊（NT$48）送小杯玉米湯」，省下約 NT$38～48。甜心卡可以和 1+1 星級點在同一筆訂單分開點選使用，但兩者皆不適用歡樂送外送。',
+        source: '個人整理｜點餐經驗與常見疑問'
+      },
+      {
+        question: '麥當勞點薯條可以要求去鹽或現炸嗎？麥脆鷄腿能指定部位嗎？',
+        answer: '點薯條時可以在櫃檯或自助點餐機選擇「去鹽」，通常會現炸一鍋比較燙脆，但尖峰時段可能需要多等幾分鐘。至於麥脆鷄腿（原味／辣味），官方菜單規定部位為棒腿或大腿「恕不指定」，沒辦法挑選特定部位。',
+        source: '個人整理｜點餐經驗與常見疑問'
+      },
+      {
+        question: '點超值全餐不想喝冰飲料怎麼辦？配餐飲料可以換玉米湯嗎？',
+        answer: '超值全餐預設搭配 NT$38 指定冷／熱飲，如果不想喝冰飲，在門市點餐時可以直接換成熱紅茶，或補差額改選玉米湯（小／大）或 McCafé 熱美式、熱那堤；若選價格低於基準飲料的品項則不退差價，實際可換項目依該店點餐機顯示為準。',
+        source: '個人整理｜點餐經驗與常見疑問'
+      },
+      {
+        question: '上午 10:30 早餐時段切換去麥當勞點餐要注意什麼？',
+        answer: '麥當勞早餐供應至上午 10:30，10:30 之後切換為一般漢堡主餐。依實際經驗，約 10:20～10:30 交界時部分門市可能因備料售完而提早結束熱門早餐，建議想吃滿福堡或焙果堡在 10:15 前點餐，或在切換後用手機 App 先確認門市即時選單。',
+        source: '個人整理｜點餐經驗與常見疑問'
+      },
+      {
+        question: '預算 100 元左右想吃飽，麥當勞有推薦的點法嗎？',
+        answer: '如果單點漢堡怕不夠飽，個人經驗推薦「1+1 星級點 NT$50（例如麥香鷄或吉事漢堡＋小杯飲料）」再加購一份「1+1 NT$50」或單點「漢堡（NT$36）／薯餅（NT$37）」，合計約 NT$86～100 就能有雙主食加飲料；若想吃大塊肉則可考慮單點雙層牛肉吉事堡（NT$72）配大蛋捲冰淇淋（NT$32）或小飲。',
+        source: '個人整理｜點餐經驗與常見疑問'
+      },
+      {
+        question: '在海大附近或尖峰時段買麥當勞怎麼點比較快？可以使用載具嗎？',
+        answer: '中午或晚餐尖峰時段建議先用自助點餐機或麥當勞 App 預點取餐，比排櫃檯結帳省時間；自助點餐機結帳時支援手機條碼載具、LINE Pay 與刷卡，若使用紙本優惠券或甜心卡實體卡，建議先確認點餐機是否支援條碼掃描，不行再到櫃檯出示。',
+        source: '個人整理｜點餐經驗與常見疑問'
+      }
+    ];
 
     // p 為單點門市參考價；null 代表沒有查到可確認的統一參考價。
     // until 用於標記期間限定品，避免活動結束後仍推薦為現售品。
@@ -395,7 +488,7 @@
       question:'麥當勞目前完整菜單有哪些？各類餐點和單點價格清單',
       answer:buildCatalogSummary(),
       source:'麥當勞官方現行菜單＋2026價格參考'
-    }]);
+    }], PERSONAL_QA);
 
     const HAN_RE = /\p{Script=Han}/u;
     const segmenter = typeof Intl !== 'undefined' && Intl.Segmenter ? new Intl.Segmenter('zh-Hant', {granularity:'word'}) : null;
@@ -757,36 +850,47 @@
       return {rows, hasUnrecognized, includesMealEstimate, includesOnePlusOne};
     }
 
-    function renderPriceCalculation(query) {
+    function renderPriceCalculation(query, suppressForAttribute) {
       const panel = $('price-breakdown');
       const priceIntent = /總共|總價|合計|一共|加總|多少錢|價錢|價格|多少元|算多少|計算|試算/.test(query);
       const hasQuantity = /(?:\d+|[一二兩三四五六七八九十]+)(?:個|份|杯|包|組|件)/.test(query);
       const infoQuery = /有哪些|有什麼|清單|列表|自由配|紅區|白區|怎麼搭|推薦/.test(query);
       const {rows, hasUnrecognized, includesMealEstimate, includesOnePlusOne} = calculatePriceRows(query);
       const calculationIntent = priceIntent || hasQuantity || rows.length > 1 || rows.some(row => row.quantity > 1);
-      if (infoQuery || !calculationIntent) {
+      if (suppressForAttribute || infoQuery || !calculationIntent) {
         panel.hidden = true;
-        return;
+        return { active: false, rows: [] };
       }
       if (!rows.length) {
+        const multiOrExplicitTotal = /總共|總價|合計|一共|加總|算多少|試算|\+|,|，|、|和|與|跟|加上/.test(query);
+        if (!multiOrExplicitTotal) {
+          panel.hidden = true;
+          return { active: false, rows: [] };
+        }
         $('price-lines').innerHTML = '<div class="price-line"><span>沒有辨識到可計價的菜單品項</span><span>—</span></div>';
         $('price-total-label').textContent = '暫無法計算';
         $('price-total').textContent = '—';
         $('price-note').textContent = '請使用菜單上的完整品項名稱與尺寸，例如「大麥克」或「薯條（中）」；如果是門市未列參考價的品項，請以該店/App為準。';
         panel.hidden = false;
-        return;
+        return { active: true, complete: false, total: null, rows: [], summaryText: '沒有辨識到可計價的麥當勞菜單品項，請確認品項名稱與尺寸（如「大麥克」、「薯條（中）」）。', notes: [$('price-note').textContent] };
       }
 
       const complete = rows.every(row => row.available && row.unitPrice !== null) && !hasUnrecognized;
       const total = rows.reduce((sum, row) => sum + (row.unitPrice === null ? 0 : row.unitPrice * row.quantity), 0);
-      $('price-lines').innerHTML = rows.map(row => {
+      const allUnknownPrice = total === 0 && rows.every(row => row.unitPrice === null);
+      const summaryLines = rows.map(row => {
         const unit = row.unitPrice === null ? (row.available ? '價格依門市' : '已超過資料標示供應期限') : 'NT$' + row.unitPrice.toLocaleString('zh-TW');
         const subtotal = row.unitPrice === null ? '不列入小計' : 'NT$' + (row.unitPrice * row.quantity).toLocaleString('zh-TW');
         const note = row.mealEstimate ? '（套餐參考估算）' : '';
-        return '<div class="price-line"><span>' + row.quantity + ' × ' + escapeHTML(row.name) + ' × ' + unit + note + '</span><span>' + subtotal + '</span></div>';
-      }).join('');
-      $('price-total-label').textContent = complete ? '試算總價' : '已知品項小計';
-      $('price-total').textContent = total === 0 && rows.every(row => row.unitPrice === null) ? '—' : 'NT$' + total.toLocaleString('zh-TW');
+        return { lineText: row.quantity + ' × ' + row.name + ' × ' + unit + note, subtotal, unit, note };
+      });
+      $('price-lines').innerHTML = summaryLines.map(item =>
+        '<div class="price-line"><span>' + escapeHTML(item.lineText) + '</span><span>' + item.subtotal + '</span></div>'
+      ).join('');
+      const totalLabel = complete ? '試算總價' : '已知品項小計';
+      const totalText = allUnknownPrice ? '—' : 'NT$' + total.toLocaleString('zh-TW');
+      $('price-total-label').textContent = totalLabel;
+      $('price-total').textContent = totalText;
       const notes = [];
       if (hasUnrecognized) notes.push('部分輸入內容無法對應菜單品項，未計入金額。');
       if (rows.some(row => row.unitPrice === null)) notes.push('無參考價或已超過供應期限的品項未計入小計。');
@@ -795,10 +899,99 @@
       notes.push('此為資料庫門市參考價，非即時報價；實際金額以該店/App為準。');
       $('price-note').textContent = notes.join(' ');
       panel.hidden = false;
+
+      const summaryText = (allUnknownPrice
+        ? '目前辨識到的品項皆無統一參考價或已超過供應期限，暫無法合計金額：'
+        : totalLabel + '：' + totalText + '（依 ' + DATA_AS_OF + ' 門市參考價計算）：') +
+        '\n' + summaryLines.map(item => '・' + item.lineText + ' ＝ ' + item.subtotal).join('\n') +
+        '\n' + notes.join(' ');
+      return { active: true, complete, total: allUnknownPrice ? null : total, rows, summaryText, notes };
+    }
+
+    function renderAssembledPrompt(query, modeLabel, contextItems, extraContext) {
+      const pre = $('prompt-preview');
+      const badge = $('prompt-mode');
+      const copyBtn = $('copy-prompt');
+      if (!query) {
+        badge.textContent = '等待提問';
+        pre.classList.add('placeholder');
+        pre.textContent = '提出問題後，這裡會把「系統規則 ＋ 檢索到的前 k 筆參考資料 ＋ 使用者問題」組成完整提示詞，方便對照 RAG 流程。';
+        copyBtn.disabled = true;
+        return;
+      }
+
+      const rules = [
+        '1. 你是台灣麥當勞菜單問答助理，只能根據下方「檢索參考資料」與「規則／試算結果」回答，不可捏造資料庫沒有的價格或資訊。',
+        '2. 若問題詢問的屬性（例如熱量、卡路里、過敏原、成分、產地等）未出現在檢索資料中，或相關度低於門檻，必須明確回答「資料未提及」或拒答。',
+        '3. 本資料庫價格為截至 ' + DATA_AS_OF + ' 蒐集的門市參考價，回覆須附上資料來源並提醒以實際門市或麥當勞 App 為準。'
+      ].join('\n');
+
+      let contextText = '';
+      if (extraContext) {
+        contextText += extraContext + '\n';
+      }
+      if (contextItems && contextItems.length) {
+        contextText += contextItems.map((res, idx) => {
+          const pct = Math.round(res.relevance * 100);
+          return '[' + (idx + 1) + ']（' + (res.label || ('相關度 ' + pct + '%')) + '｜來源：' + res.item.source + '）\n問：' + res.item.question + '\n答：' + res.item.answer;
+        }).join('\n\n');
+      } else if (!extraContext) {
+        contextText = '（無符合門檻或相關的檢索資料）';
+      }
+
+      const assembled =
+        '[系統規則 System Rules]\n' + rules +
+        '\n\n[檢索參考資料 Retrieved Context (Top-' + (Number($('top-k').value) || 3) + ')]\n' + contextText.trim() +
+        '\n\n[使用者問題 User Query]\n' + query;
+
+      badge.textContent = modeLabel;
+      pre.classList.remove('placeholder');
+      pre.textContent = assembled;
+      copyBtn.disabled = false;
+    }
+
+    function resetAnswerDisplay() {
+      $('price-breakdown').hidden = true;
+      $('answer-state').textContent = '等待提問';
+      $('answer-body').classList.add('placeholder');
+      $('answer-body').textContent = '新增或匯入問答資料後，在上方輸入問題開始檢索。';
+      $('answer-foot').innerHTML = '';
+      $('result-summary').textContent = '尚無檢索結果';
+      $('result-list').innerHTML = '<div class="results-empty">這裡會顯示排序後的問答片段與相關度，方便確認回答依據。</div>';
+      renderAssembledPrompt('', '', [], '');
+    }
+
+    function findRequestedAttribute(query) {
+      return ATTRIBUTE_GROUPS.find(group => group.queryRe.test(query)) || null;
     }
 
     function answerQuestion(query) {
-      renderPriceCalculation(query);
+      if (!query) {
+        resetAnswerDisplay();
+        return;
+      }
+
+      const requestedAttr = findRequestedAttribute(query);
+      const topK = Number($('top-k').value) || 3;
+      const results = retrieve(query, topK);
+
+      if (OTHER_BRANDS_RE.test(query) && !/麥當勞/.test(query)) {
+        const brandToken = query.match(OTHER_BRANDS_RE)[0];
+        const customBrandMatch = results.find(res => res.relevance >= MIN_RELEVANCE && res.item.question.includes(brandToken));
+        if (!customBrandMatch) {
+          $('price-breakdown').hidden = true;
+          renderResults(results);
+          $('answer-state').textContent = '超出知識庫範圍';
+          $('answer-body').classList.remove('placeholder');
+          $('answer-body').textContent = '本知識庫僅收錄「台灣麥當勞」菜單品項、參考價格與點餐資訊，未包含「' + brandToken + '」等其他餐飲品牌的資料。';
+          $('answer-foot').innerHTML = '<span>檢索檢查</span><span class="citation">非麥當勞品牌查詢</span>';
+          renderAssembledPrompt(query, '拒答：非本知識庫品牌', results, '【系統範圍檢查】問題詢問「' + brandToken + '」，超出台灣麥當勞知識庫範圍，應明確拒答。');
+          return;
+        }
+      }
+
+      const suppressPrice = Boolean(requestedAttr && !/多少錢|總價|總共|價錢|價格|多少元|試算/.test(query));
+      const priceCalc = renderPriceCalculation(query, suppressPrice);
       const budget = buildBudgetResponse(query);
       if (budget) {
         renderResults(budget.results);
@@ -806,44 +999,123 @@
         $('answer-body').classList.remove('placeholder');
         $('answer-body').textContent = budget.answer;
         $('answer-foot').innerHTML = '<span>回答依據</span><span class="citation">菜單品項與參考價格</span><span>資料日 ' + DATA_AS_OF + '</span>';
+        renderAssembledPrompt(query, '預算篩選＋提示詞', budget.results, '【預算篩選規則結果】\n' + budget.answer);
         return;
       }
-      const results = retrieve(query, Number($('top-k').value) || 3);
+
       renderResults(results);
       const answerBody = $('answer-body');
       const answerFoot = $('answer-foot');
       answerFoot.innerHTML = '';
       answerBody.classList.remove('placeholder');
+
       if (!knowledge.length) {
+        $('price-breakdown').hidden = true;
         $('answer-state').textContent = '知識庫是空的';
-        answerBody.textContent = '請先新增或匯入問答資料，再提出問題。';
+        answerBody.textContent = '請先新增、匯入問答資料，或點擊左側「恢復預設」後再提出問題。';
         $('result-summary').textContent = '尚無檢索結果';
         $('result-list').innerHTML = '<div class="results-empty">將你的問答資料加入左側知識庫後，這裡會顯示相關結果。</div>';
+        renderAssembledPrompt(query, '知識庫為空', [], '');
         return;
       }
+
+      if (priceCalc.active) {
+        if (priceCalc.rows.length) {
+          $('answer-state').textContent = priceCalc.complete ? '已依菜單參考價試算總價' : '部分品項可試算（詳見明細）';
+          answerBody.textContent = priceCalc.summaryText;
+          answerFoot.innerHTML = '<span>回答依據</span><span class="citation">價格試算規則＋菜單資料庫</span><span>資料日 ' + DATA_AS_OF + '</span>';
+          renderAssembledPrompt(query, '總價試算＋提示詞', results, '【價格試算規則結果】\n' + priceCalc.summaryText);
+          return;
+        }
+        if (!results.length || results[0].relevance < MIN_RELEVANCE) {
+          $('answer-state').textContent = '找不到對應計價品項';
+          answerBody.textContent = priceCalc.summaryText;
+          renderAssembledPrompt(query, '無可計價品項', results, '【價格試算狀態】\n' + priceCalc.summaryText);
+          return;
+        }
+        $('price-breakdown').hidden = true;
+      }
+
       if (!results.length) {
         $('answer-state').textContent = '沒有找到依據';
         answerBody.textContent = '知識庫中沒有找到與這個問題相符的內容。請試著換個問法，或補充相關問答資料。';
+        renderAssembledPrompt(query, '拒答：無相符資料', [], '');
         return;
       }
+
+      if (requestedAttr) {
+        const attrMatch = results.find(res => res.relevance >= MIN_RELEVANCE && requestedAttr.answerRe.test(res.item.question + '\n' + res.item.answer));
+        if (!attrMatch) {
+          $('price-breakdown').hidden = true;
+          $('answer-state').textContent = '資料未提及';
+          answerBody.textContent = '資料未提及「' + requestedAttr.label + '」相關資訊。本知識庫目前主要收錄菜單品項、門市參考價與供應規則；若需確認詳細營養標示或過敏原，請以台灣麥當勞官網公告為準，或先於左側補充對應問答。';
+          answerFoot.innerHTML = '<span>檢索檢查</span><span class="citation">未收錄屬性：' + escapeHTML(requestedAttr.label) + '</span>';
+          renderAssembledPrompt(query, '拒答：資料未提及', results, '【屬性檢查判斷】問題詢問「' + requestedAttr.label + '」，但檢索到的資料內容均未提及該屬性，應回答「資料未提及」。');
+          return;
+        }
+        $('answer-state').textContent = '已依據檢索資料回答';
+        answerBody.textContent = attrMatch.item.answer;
+        answerFoot.innerHTML = '<span>回答依據</span><span class="citation">' + escapeHTML(attrMatch.item.source) + '</span><span>相關度 ' + Math.round(attrMatch.relevance * 100) + '%</span>';
+        renderAssembledPrompt(query, 'RAG 檢索提示詞', results, '');
+        return;
+      }
+
       const best = results[0];
+      const second = results[1] || null;
+      const relativeGap = second && best.score > 0 ? (best.score - second.score) / best.score : 1;
+
       if (best.relevance < MIN_RELEVANCE) {
-        $('answer-state').textContent = '相關度偏低';
-        answerBody.textContent = '找到一些文字線索，但相關度偏低，暫不直接回答。請換個問法或補充知識庫內容。';
+        $('answer-state').textContent = '相關度偏低（未達 ' + Math.round(MIN_RELEVANCE * 100) + '%）';
+        answerBody.textContent = '找到部分文字線索（最高僅 ' + Math.round(best.relevance * 100) + '%），低於可信門檻 ' + Math.round(MIN_RELEVANCE * 100) + '%，暫不直接回答。請換個問法或補充知識庫內容。';
+        renderAssembledPrompt(query, '拒答：低於門檻', results, '【系統檢索判斷】最高相關度 ' + Math.round(best.relevance * 100) + '% < 門檻 ' + Math.round(MIN_RELEVANCE * 100) + '%，必須拒答。');
         return;
       }
+
+      if (best.relevance < AMBIGUOUS_RELEVANCE && second && relativeGap < MIN_SCORE_GAP) {
+        $('answer-state').textContent = '信心不足（候選分數過近）';
+        answerBody.textContent = '檢索到的前幾筆候選資料相關度偏低（' + Math.round(best.relevance * 100) + '%）且分數差距不到 ' + Math.round(MIN_SCORE_GAP * 100) + '%，無法確定是否命中正確品項，暫不直接作答。請提供更明確的麥當勞品項名稱或問題。';
+        renderAssembledPrompt(query, '拒答：候選過於接近', results, '【系統檢索判斷】信心度低於 ' + Math.round(AMBIGUOUS_RELEVANCE * 100) + '% 且前兩名分數差距僅 ' + Math.round(relativeGap * 100) + '%，應要求更明確問題。');
+        return;
+      }
+
       $('answer-state').textContent = '已依據檢索資料回答';
       answerBody.textContent = best.item.answer;
       answerFoot.innerHTML = '<span>回答依據</span><span class="citation">' + escapeHTML(best.item.source) + '</span><span>相關度 ' + Math.round(best.relevance * 100) + '%</span>';
+      renderAssembledPrompt(query, 'RAG 檢索提示詞', results, '');
     }
 
     function applyImported(items, append) {
-      knowledge = append ? knowledge.concat(items) : items;
+      if (!append) {
+        knowledge = items;
+      } else {
+        const indexByQuestion = new Map(knowledge.map((item, idx) => [item.question, idx]));
+        let added = 0;
+        let updated = 0;
+        items.forEach(item => {
+          if (indexByQuestion.has(item.question)) {
+            const idx = indexByQuestion.get(item.question);
+            knowledge[idx] = { id: knowledge[idx].id, ...item };
+            updated += 1;
+          } else {
+            knowledge.push(item);
+            indexByQuestion.set(item.question, knowledge.length - 1);
+            added += 1;
+          }
+        });
+        if (!saveKnowledge()) return;
+        renderKnowledge();
+        setMessage('import-message', '已追加 ' + added + ' 筆、更新 ' + updated + ' 筆問答（總計 ' + knowledge.length + ' 筆）。', false);
+        setMessage('edit-message', '');
+        const currentQuery = $('query').value.trim();
+        if (currentQuery) answerQuestion(currentQuery); else resetAnswerDisplay();
+        return;
+      }
       if (!saveKnowledge()) return;
       renderKnowledge();
-      setMessage('import-message', '已' + (append ? '追加' : '載入') + ' ' + items.length + ' 筆問答。', false);
+      setMessage('import-message', '已載入 ' + items.length + ' 筆問答。', false);
       setMessage('edit-message', '');
-      answerQuestion($('query').value.trim());
+      const currentQuery = $('query').value.trim();
+      if (currentQuery) answerQuestion(currentQuery); else resetAnswerDisplay();
     }
 
     $('qa-form').addEventListener('submit', event => {
@@ -860,7 +1132,8 @@
       event.currentTarget.reset();
       setMessage('edit-message', '問答已新增，索引已更新。', false);
       setMessage('import-message', '');
-      answerQuestion($('query').value.trim());
+      const currentQuery = $('query').value.trim();
+      if (currentQuery) answerQuestion(currentQuery); else resetAnswerDisplay();
       $('new-question').focus();
     });
 
@@ -871,6 +1144,11 @@
     $('replace-import').addEventListener('click', () => {
       try { applyImported(parseImport($('import-text').value), false); }
       catch (error) { setMessage('import-message', error.message, true); }
+    });
+    $('import-personal').addEventListener('click', () => {
+      const jsonText = JSON.stringify(PERSONAL_QA, null, 2);
+      $('import-text').value = jsonText;
+      applyImported(parseImport(jsonText), true);
     });
     $('import-file').addEventListener('change', event => {
       const file = event.target.files && event.target.files[0];
@@ -895,7 +1173,17 @@
       saveKnowledge();
       renderKnowledge();
       setMessage('kb-message', '已刪除問答，索引已更新。', false);
-      answerQuestion($('query').value.trim());
+      const currentQuery = $('query').value.trim();
+      if (currentQuery) answerQuestion(currentQuery); else resetAnswerDisplay();
+    });
+
+    $('restore-seed').addEventListener('click', () => {
+      knowledge = SEED_DATA.map(row => ({id:makeId(), ...row}));
+      saveKnowledge();
+      renderKnowledge();
+      setMessage('kb-message', '已恢復內建菜單與個人點餐問答（共 ' + knowledge.length + ' 筆）。', false);
+      const currentQuery = $('query').value.trim();
+      if (currentQuery) answerQuestion(currentQuery); else resetAnswerDisplay();
     });
 
     $('clear-data').addEventListener('click', () => {
@@ -903,8 +1191,22 @@
       knowledge = [];
       saveKnowledge();
       renderKnowledge();
-      setMessage('kb-message', '知識庫已清空。', false);
-      answerQuestion($('query').value.trim());
+      setMessage('kb-message', '知識庫已清空（可點擊「恢復預設」或匯入 JSON 重新載入）。', false);
+      const currentQuery = $('query').value.trim();
+      if (currentQuery) answerQuestion(currentQuery); else resetAnswerDisplay();
+    });
+
+    $('copy-prompt').addEventListener('click', async () => {
+      const text = $('prompt-preview').textContent;
+      if (!text || $('copy-prompt').disabled) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        $('copy-prompt').textContent = '已複製';
+        setTimeout(() => { $('copy-prompt').textContent = '複製提示詞'; }, 1400);
+      } catch (err) {
+        $('copy-prompt').textContent = '請手動複製';
+        setTimeout(() => { $('copy-prompt').textContent = '複製提示詞'; }, 1400);
+      }
     });
 
     $('export-data').addEventListener('click', () => {
