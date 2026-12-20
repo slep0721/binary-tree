@@ -246,11 +246,11 @@
         <div class="tech-box">
           <h3>4. 依教授建議改進與實作心得</h3>
           <ul>
-            <li><strong>解決 50% 以上同分誤答問題</strong>：第二輪測試發現問「超值全餐要多少錢」時，因「多少錢」出現在上百筆菜單而 IDF 偏低，導致「換飲料」與「超值全餐怎麼算」同為 52% 而誤答。這次改為 50% 以上也檢查前兩名是否同分或接近，並依問句意圖（價格、換飲料、時段等）進行同分擇優，實測已正確命中價格說明。</li>
-            <li><strong>補齊 Wi-Fi 連字號與複合問句回答</strong>：原本正則只寫 <code>wifi</code> 而漏掉 <code>Wi-Fi</code>，且問「大麥克多少錢有幾大卡？」時在價格試算分支提早結束。修正為支援 <code>wi-fi</code> 並改在「有價格＋未收錄屬性」時同時回覆參考價格與「熱量資料未提及」。</li>
-            <li><strong>分離個人補充問答與保護自訂資料</strong>：將原本內建的 6 筆個人點餐問答（2026/12/13）與獨立匯入檔 <code>rag-custom-qa.json</code>（8 筆全新客製化、M Point、沾醬、得來速貴賓卡、宵夜、環保杯、聚餐與送餐到桌問答，2026/12/18）分開，加上來源徽章、加入日期與「個人整理／自訂」篩選器；「恢復預設」也加上確認對話框且保留使用者自訂與匯入的問答。</li>
+            <li><strong>解決 50% 以上同分誤答與過期限定品搶答</strong>：第二輪修正了「超值全餐要多少錢」52% 同分誤答後，第三輪再發現「薯條多少錢」會被已停售的「海苔風味搖搖薯條」搶答，且「可樂／玉米湯／那堤」等未指定尺寸品項會只答兩筆或拒答。現在檢索會讓常態現售品項優先於過期限定品，並在查詢多規格品項時直接列出小／中／大或各現售規格價格。</li>
+            <li><strong>修正問號分隔複合問句與屬性詞處理</strong>：先前「麥香魚多少錢？過敏原有哪些？」因「有哪些」觸發清單判斷而略過價格試算；現改為先依 <code>？／。／！</code> 切分並移除屬性子句再做價格試算，讓複合問句兩件事都能回答。另修正了 <code>1+1 50元</code> 數量誤算成 11、<code>大麥克加中薯</code> 漏算中薯、<code>鷄／雞</code> 異體字檢索失敗、<code>mos</code> 誤擋英文單字、預算判斷誤抓數量／年份等問題。</li>
+            <li><strong>分離個人補充問答與中立預設來源</strong>：內建 6 筆基礎點餐問答（2026/12/13）與獨立匯入檔 <code>rag-custom-qa.json</code>（8 筆個人補充問答，2026/12/18）皆清楚標示來源與加入日期，並支援「恢復預設」確認保留自訂資料；他人手動新增且未填來源的問答，預設改標為「自行新增」而不掛上作者帳號。</li>
           </ul>
-          <p style="margin:8px 0 0;font-size:11px;color:var(--muted);">協作說明：頁面介面排版與部分工具函式有參考 AI 協助生成；主題選定、個人點餐與省錢攻略問答撰寫、門檻／同分意圖／複合屬性測試案例設計與除錯修正皆經親自檢核與實測確認。</p>
+          <p style="margin:8px 0 0;font-size:11px;color:var(--muted);">協作說明：頁面介面排版與部分工具函式有參考 AI 協助生成；主題選定、個人點餐與省錢攻略問答撰寫、門檻／同分意圖／複合屬性／多規格與錯誤稽核測試案例設計皆經親自檢核與實測確認。</p>
         </div>
       </div>
     </section>
@@ -273,9 +273,41 @@
     const MIN_RELEVANCE = 0.35;
     const AMBIGUOUS_RELEVANCE = 0.50;
     const MIN_SCORE_GAP = 0.08;
-    const OTHER_BRANDS_RE = /肯德基|kfc|摩斯|mos|漢堡王|burger\s*king|頂呱呱|丹丹|拿坡里|星巴克|starbucks|路易莎|louisa|必勝客|達美樂|subway|7-11|7-eleven|全家|萊爾富|ok超商|胖老爹|繼光香香雞/i;
+    const OTHER_BRANDS_RE = /肯德基|(?<![a-z])kfc(?![a-z])|摩斯|(?<![a-z])mos(?![a-z])|漢堡王|(?<![a-z])burger\s*king(?![a-z])|頂呱呱|丹丹|拿坡里|星巴克|(?<![a-z])starbucks(?![a-z])|路易莎|(?<![a-z])louisa(?![a-z])|必勝客|達美樂|(?<![a-z])subway(?![a-z])|(?<![a-z])7-11(?![a-z])|(?<![a-z])7-eleven(?![a-z])|全家|萊爾富|(?<![a-z])ok超商|胖老爹|繼光香香雞/i;
+    const LIMITED_KEYWORDS_RE = /搖搖|海苔|松露|黑堡|黑森林|三角派|酪梨|雲朵|奶昔大哥|期間限?定|限定|停售|還有賣|過期/;
+    const PRICE_INTENT_RE = /多少錢|多少元|總價|總共|合計|一共|加總|價錢|價格|算多少|計算|試算|幾元/;
+    const INFO_LIST_RE = /有哪些|有什麼|清單|列表|自由配|紅區|白區|怎麼搭|推薦/;
     const DATA_AS_OF = '2026/11/13';
     const PRICE_SOURCE = '麥當勞官方菜單＋2026公開門市價格整理';
+
+    const ITEM_FAMILIES = [
+      { key: '薯條', aliases: ['薯條'], match: item => /^薯條（(小|中|大)）$/.test(item.n), note: '另有已過公告供應期限的期間限定品「海苔風味搖搖薯條」，未列為現售價格。' },
+      { key: '可口可樂zero', aliases: ['可口可樂zero', 'zero可樂', '可樂zero'], match: item => /^可口可樂zero（/.test(item.n) },
+      { key: '可口可樂', aliases: ['可口可樂', '可樂'], match: item => /^可口可樂（|^可口可樂zero（/.test(item.n) },
+      { key: '雪碧', aliases: ['雪碧'], match: item => /^雪碧（/.test(item.n) },
+      { key: '玉米湯', aliases: ['玉米湯'], match: item => /^玉米湯（/.test(item.n) },
+      { key: '檸檬風味紅茶', aliases: ['檸檬風味紅茶', '檸檬紅茶'], match: item => /^檸檬風味紅茶（/.test(item.n) },
+      { key: '無糖紅茶', aliases: ['無糖紅茶'], match: item => /^無糖紅茶（/.test(item.n) },
+      { key: '無糖綠茶', aliases: ['無糖綠茶'], match: item => /^無糖綠茶（/.test(item.n) },
+      { key: '紅茶', aliases: ['紅茶'], match: item => /紅茶/.test(item.n) && !/1\+1/.test(item.n) },
+      { key: '奶茶', aliases: ['奶茶'], match: item => /奶茶/.test(item.n) },
+      { key: '經典那堤', aliases: ['經典那堤'], match: item => /^經典那堤（/.test(item.n) },
+      { key: '那堤', aliases: ['那堤', '拿鐵'], match: item => /那堤/.test(item.n) },
+      { key: '金選美式咖啡', aliases: ['金選美式咖啡', '金選美式'], match: item => /^金選美式咖啡/.test(item.n) },
+      { key: '美式咖啡', aliases: ['美式咖啡', '美式'], match: item => /美式咖啡/.test(item.n) },
+      { key: '經典卡布奇諾', aliases: ['經典卡布奇諾', '卡布奇諾'], match: item => /^經典卡布奇諾/.test(item.n) },
+      { key: '咖啡', aliases: ['咖啡'], match: item => item.c === 'McCafé／咖啡' },
+      { key: '麥克鷄塊', aliases: ['麥克鷄塊', '鷄塊'], match: item => /^麥克鷄塊（\d+塊）$|^麥克鷄塊分享盒（\d+塊）$/.test(item.n) },
+      { key: '勁辣香鷄翅', aliases: ['勁辣香鷄翅', '鷄翅'], match: item => /^勁辣香鷄翅（\d+塊）$/.test(item.n) },
+      { key: '麥脆鷄腿', aliases: ['麥脆鷄腿', '脆鷄腿'], match: item => /^麥脆鷄腿（1塊）$|^(?:原味|辣味)麥脆鷄腿（2塊）$/.test(item.n) },
+      { key: '鷄腿堡', aliases: ['鷄腿堡'], match: item => /鷄腿堡$/.test(item.n) && !item.until },
+      { key: '鬆餅', aliases: ['鬆餅'], match: item => /鬆餅/.test(item.n) },
+      { key: '滿福堡', aliases: ['滿福堡'], match: item => /滿福堡/.test(item.n) && !item.until },
+      { key: '冰炫風', aliases: ['冰炫風'], match: item => /冰炫風$/.test(item.n) && !item.until },
+      { key: '蛋捲冰淇淋', aliases: ['蛋捲冰淇淋'], match: item => /蛋捲冰淇淋$/.test(item.n) },
+      { key: '奶昔', aliases: ['奶昔'], match: item => /^奶昔（/.test(item.n) },
+      { key: '沙拉', aliases: ['沙拉'], match: item => /沙拉/.test(item.n) && !item.until }
+    ];
 
     const ATTRIBUTE_GROUPS = [
       { label: '熱量／卡路里', queryRe: /熱量|卡路里|大卡|kcal/i, answerRe: /熱量|卡路里|大卡|kcal/i },
@@ -580,7 +612,14 @@
       if (item.meal === 'breakfast' && item.p !== null) mealText = '早餐D飲料配餐合計參考約NT$' + (item.p + 25) + '；其他早餐配餐選項費用不同。';
       const status = item.until ? (isCurrent ? '期間限定，公告供應至' + item.until.replaceAll('-', '/') + '或售完。' : '此品項的公告限定期間已結束；是否回歸請查詢官方最新菜單。') : '';
       const answer = item.n + '（' + item.c + '）：' + (isCurrent ? priceText : '目前不在本資料標記的供應期間內。') + (isCurrent ? mealText : '') + (item.detail ? item.detail + '。' : '') + status + '價格資料整理日：' + DATA_AS_OF + '。各店售價與供應依門市/App為準。';
-      return {question:item.n + '多少錢？' + item.n + '單點價格、麥當勞菜單價錢',answer,source:item.until ? '官方活動頁＋2026價格參考' : PRICE_SOURCE};
+      return {
+        question: item.n + '多少錢？' + item.n + '單點價格、麥當勞菜單價錢',
+        answer,
+        source: item.until ? '官方活動頁＋2026價格參考' : PRICE_SOURCE,
+        _isLimited: Boolean(item.until),
+        _isAvailable: isCurrent,
+        _itemName: item.n
+      };
     }
 
     function isAvailable(item) {
@@ -618,6 +657,11 @@
         }],
         STARTER_PERSONAL_QA
       );
+    const SEED_META_BY_QUESTION = new Map(SEED_DATA.map(row => [row.question, {
+      isLimited: Boolean(row._isLimited),
+      isAvailable: row._isAvailable !== false,
+      itemName: row._itemName || ''
+    }]));
 
     const HAN_RE = /\p{Script=Han}/u;
     const segmenter = typeof Intl !== 'undefined' && Intl.Segmenter ? new Intl.Segmenter('zh-Hant', {granularity:'word'}) : null;
@@ -644,7 +688,8 @@
     function inferOrigin(row, fallbackOrigin) {
       if (row.origin === 'builtin' || row.origin === 'personal' || row.origin === 'user') return row.origin;
       const src = String(row.source || '');
-      if (/個人|自行新增|slep0721/i.test(src)) return 'personal';
+      if (/自行新增/.test(src)) return 'user';
+      if (/個人整理|個人實測|slep0721/i.test(src)) return 'personal';
       return fallbackOrigin || 'user';
     }
 
@@ -716,8 +761,13 @@
     }
 
     function tokenize(text) {
-      const normalized = String(text).normalize('NFKC').toLocaleLowerCase('zh-Hant');
+      const normalized = String(text)
+        .normalize('NFKC')
+        .toLocaleLowerCase('zh-Hant')
+        .replace(/[雞鸡]/g, '鷄')
+        .replace(/臺/g, '台');
       const terms = new Set();
+      if (/1\s*\+\s*1/.test(normalized)) terms.add('1+1');
       if (segmenter) {
         for (const part of segmenter.segment(normalized)) {
           if (part.isWordLike) terms.add(part.segment);
@@ -824,6 +874,7 @@
     function retrieve(query, limit) {
       const queryTerms = tokenize(query);
       if (!queryTerms.length || !indexed.length) return [];
+      const wantsLimited = LIMITED_KEYWORDS_RE.test(query);
       const queryFrequency = new Map();
       queryTerms.forEach(term => queryFrequency.set(term, (queryFrequency.get(term) || 0) + 1));
       const scored = indexed.map(doc => {
@@ -840,30 +891,47 @@
           const denominator = frequency + BM25_K1 * (1 - BM25_B + BM25_B * lengthRatio);
           score += weightedIdf * (frequency * (BM25_K1 + 1)) / denominator;
         });
+        const meta = SEED_META_BY_QUESTION.get(doc.item.question) || {
+          isLimited: Boolean(doc.item._isLimited),
+          isAvailable: doc.item._isAvailable !== false
+        };
+        const rawRelevance = maximum ? Math.min(1, score / maximum) : 0;
+        let rankScore = score;
+        if (!wantsLimited && score > 0) {
+          if (!meta.isAvailable) rankScore *= 0.35;
+          else if (meta.isLimited) rankScore *= 0.8;
+        }
         return {
           item: doc.item,
           index: doc.index,
-          score,
-          relevance: maximum ? Math.min(1, score / maximum) : 0,
+          score: rankScore,
+          rawScore: score,
+          relevance: rawRelevance,
+          isAvailable: meta.isAvailable,
+          isLimited: meta.isLimited,
           intentMatch: computeIntentMatch(query, doc.item)
         };
-      }).filter(result => result.score > 0);
-      scored.sort((a, b) => b.score - a.score || a.index - b.index);
+      }).filter(result => result.rawScore > 0);
+      scored.sort((a, b) => b.score - a.score || (Number(b.isAvailable) - Number(a.isAvailable)) || (Number(a.isLimited) - Number(b.isLimited)) || a.index - b.index);
 
-      // 若前段候選同分或非常接近，優先依問句意圖（如價格、時段、換飲料）重新排序
+      // 若前段候選同分或非常接近，優先讓現售常態品項與符合問句意圖者排在前面
       if (scored.length >= 2) {
         const topScore = scored[0].score;
         const topRel = scored[0].relevance;
         let clusterEnd = 1;
         while (
           clusterEnd < scored.length &&
-          (topScore - scored[clusterEnd].score <= topScore * 0.12 || topRel - scored[clusterEnd].relevance <= 0.06)
+          (topScore - scored[clusterEnd].score <= topScore * 0.12 || (scored[clusterEnd].isAvailable === scored[0].isAvailable && topRel - scored[clusterEnd].relevance <= 0.06))
         ) {
           clusterEnd += 1;
         }
         if (clusterEnd > 1) {
           const tieCluster = scored.slice(0, clusterEnd).sort(
-            (a, b) => b.intentMatch.score - a.intentMatch.score || b.score - a.score || a.index - b.index
+            (a, b) =>
+              b.intentMatch.score - a.intentMatch.score ||
+              (!wantsLimited ? (Number(b.isAvailable) - Number(a.isAvailable)) || (Number(a.isLimited) - Number(b.isLimited)) : 0) ||
+              b.score - a.score ||
+              a.index - b.index
           );
           scored.splice(0, clusterEnd, ...tieCluster);
         }
@@ -873,21 +941,32 @@
     }
 
     function buildBudgetResponse(query) {
-      const match = query.match(/(\d{1,4})\s*(?:元|塊錢|塊)?/);
-      const wantsBudget = /預算|以內|以下|不超過|不到|最多|以上|至少|超過|推薦|可以吃|可以買|能吃|能買|點什麼|吃什麼/.test(query);
-      if (!match || !wantsBudget) return null;
+      const hasOnePlusOne = /1\s*\+\s*1/.test(String(query).normalize('NFKC'));
+      const sanitized = String(query).normalize('NFKC')
+        .replace(/1\s*\+\s*1/g, ' ')
+        .replace(/\d{1,2}\s*:\s*\d{2}/g, ' ')
+        .replace(/(?:19|20)\d{2}\s*年/g, ' ');
+      const hasExplicitBudgetWord = /預算|以內|以下|不超過|不到|最多|以上|至少|超過/.test(sanitized);
+      if (hasOnePlusOne && !hasExplicitBudgetWord) return null;
+      const wantsBudget = hasExplicitBudgetWord || /推薦|可以吃|可以買|能吃|能買|點什麼|吃什麼/.test(sanitized);
+      if (!wantsBudget) return null;
+      const currencyMatch = sanitized.match(/(\d{1,4})\s*(?:元|塊錢|塊(?!(?:麥克|鷄塊|雞塊|香鷄|香雞|麥脆|鷄腿|雞腿)))/);
+      const budgetMatch = sanitized.match(/預算[^\d]{0,4}(\d{1,4})/);
+      const match = currencyMatch || budgetMatch;
+      if (!match) return null;
       const amount = Number(match[1]);
-      const minimum = /以上|至少|超過|高於/.test(query);
-      const wantsMeal = /套餐|全餐/.test(query);
+      if (!Number.isFinite(amount) || amount <= 0) return null;
+      const minimum = /以上|至少|超過|高於/.test(sanitized);
+      const wantsMeal = /套餐|全餐/.test(sanitized);
       let category = '';
-      if (/早餐|滿福|焙果|鬆餅|蛋堡/.test(query)) category = '早餐';
-      else if (/咖啡/.test(query)) category = '咖啡';
-      else if (/飲料|喝的|茶|可樂/.test(query)) category = '飲料';
-      else if (/沙拉/.test(query)) category = '沙拉';
-      else if (/甜點|冰品|冰淇淋|派/.test(query)) category = '甜點';
-      else if (/點心|薯條|雞塊|鷄塊/.test(query)) category = '點心';
-      else if (/漢堡|牛肉|雞腿|鷄腿|魚堡|主餐/.test(query)) category = '主餐';
-      else if (/分享盒/.test(query)) category = '分享盒';
+      if (/早餐|滿福|焙果|鬆餅|蛋堡/.test(sanitized)) category = '早餐';
+      else if (/咖啡/.test(sanitized)) category = '咖啡';
+      else if (/飲料|喝的|茶|可樂/.test(sanitized)) category = '飲料';
+      else if (/沙拉/.test(sanitized)) category = '沙拉';
+      else if (/甜點|冰品|冰淇淋|派/.test(sanitized)) category = '甜點';
+      else if (/點心|薯條|雞塊|鷄塊/.test(sanitized)) category = '點心';
+      else if (/漢堡|牛肉|雞腿|鷄腿|魚堡|主餐/.test(sanitized)) category = '主餐';
+      else if (/分享盒/.test(sanitized)) category = '分享盒';
 
       const candidates = MENU_ITEMS.filter(item => {
         if (!isAvailable(item) || item.p === null) return false;
@@ -946,8 +1025,16 @@
       const colaZero = item.n.match(/^可口可樂zero（(小|中)）$/);
       const sprite = item.n.match(/^雪碧（(小|中)）$/);
       if (fries) aliases.push(({小:'小薯',中:'中薯',大:'大薯'})[fries[1]], fries[1] + '薯條');
-      if (nuggets) aliases.push(nuggets[1] + '塊麥克鷄塊', nuggets[1] + '塊鷄塊');
-      if (wings) aliases.push(wings[1] + '塊勁辣香鷄翅');
+      if (nuggets) {
+        const cnMap = {'4':'四','6':'六','10':'十','20':'二十','30':'三十'};
+        aliases.push(nuggets[1] + '塊麥克鷄塊', nuggets[1] + '塊鷄塊');
+        if (cnMap[nuggets[1]]) aliases.push(cnMap[nuggets[1]] + '塊麥克鷄塊', cnMap[nuggets[1]] + '塊鷄塊');
+      }
+      if (wings) {
+        const cnMap = {'2':'二','6':'六'};
+        aliases.push(wings[1] + '塊勁辣香鷄翅');
+        if (cnMap[wings[1]]) aliases.push(cnMap[wings[1]] + '塊勁辣香鷄翅');
+      }
       if (item.n === '麥脆鷄腿（1塊）') aliases.push('原味麥脆鷄腿', '辣味麥脆鷄腿', '原味麥脆鷄腿1塊', '辣味麥脆鷄腿1塊');
       if (cola) aliases.push(cola[1] + '杯可口可樂', ({小:'小杯可樂',中:'中杯可樂'})[cola[1]], '可樂' + cola[1]);
       if (colaZero) aliases.push(colaZero[1] + '杯可口可樂zero', ({小:'小杯zero可樂',中:'中杯zero可樂'})[colaZero[1]], 'zero可樂' + colaZero[1]);
@@ -989,17 +1076,68 @@
     }
 
     function isOnePlusOneQuery(clause) {
-      return /1\s*\+\s*1/.test(String(clause).normalize('NFKC'));
+      return /1\s*\+\s*1|ONEPLUSONE/i.test(String(clause).normalize('NFKC'));
+    }
+
+    function isAttributeOnlyClause(clause) {
+      const hasAttr = ATTRIBUTE_GROUPS.some(group => group.queryRe.test(clause));
+      if (!hasAttr) return false;
+      return !PRICE_INTENT_RE.test(clause) && !findCalculatorItem(clause) && !isOnePlusOneQuery(clause);
+    }
+
+    function stripAttributePhrases(text) {
+      return String(text || '')
+        .replace(/(?:請問|另外|順便問一下|順便|還有)?(?:有沒有|有幾|有提供|提供|是|含|包含|的)?(?:免費)?(?:熱量|卡路里|大卡|kcal|營養標示|營養成分|蛋白質|脂肪|碳水|鈉含量|含鈉|糖分|熱量表|過敏原|過敏|麩質|甲殼|花生|堅果|成分|成份|原料|產地|來源地|產自|素食|全素|蛋奶素|五辛素|植物五辛|清真|halal|wi[\s-]?fi|無線網路|密碼|停車|電話|地址|幾號店)(?:是什麼|有哪些|有什麼|是多少|有多少|多少|在哪裡|在哪|嗎|呢)?/gi, ' ')
+        .trim();
+    }
+
+    function splitPriceClauses(query) {
+      const protectedText = String(query).normalize('NFKC').replace(/1\s*\+\s*1/g, 'ONEPLUSONE');
+      const rawSentences = protectedText.split(/[？?。!！\n]+/).map(part => part.trim()).filter(Boolean);
+      const clauses = [];
+      rawSentences.forEach(sentence => {
+        if (isAttributeOnlyClause(sentence)) return;
+        const cleaned = stripAttributePhrases(sentence)
+          .replace(/加(?!蛋|起司|吉事|購|價|醬|辣|熱|冰|糖|奶|總|量|上)/g, '、');
+        cleaned.split(/[,，、;；+]|再加上|加上|以及|和|與|跟|及/)
+          .map(part => part.replace(/ONEPLUSONE/g, '1+1').trim())
+          .filter(Boolean)
+          .forEach(part => {
+            if (!isAttributeOnlyClause(part)) clauses.push(part);
+          });
+      });
+      return clauses;
+    }
+
+    function resolveContextualShorthandItem(clause, previousItem) {
+      if (!previousItem) return null;
+      const normalized = normalizePriceText(clause)
+        .replace(/總共|總價|合計|一共|加總|多少錢|多少元|價錢|價格|多少|幾元|算多少|計算|試算|呢|嗎/g, '');
+      if (/^麥克鷄塊（\d+塊）$/.test(previousItem.n)) {
+        const countMatch = normalized.match(/^(\d+|四|六|十)塊$/);
+        if (countMatch) {
+          const num = parseQuantityNumber(countMatch[1]);
+          return MENU_ITEMS.find(item => item.n === '麥克鷄塊（' + num + '塊）') || null;
+        }
+      }
+      const sizeMatch = previousItem.n.match(/^(.+?)（(小|中|大)）$/);
+      if (sizeMatch) {
+        const sMatch = normalized.match(/^(小|中|大)(?:份|杯)?$/);
+        if (sMatch) {
+          return MENU_ITEMS.find(item => item.n === sizeMatch[1] + '（' + sMatch[1] + '）') || null;
+        }
+      }
+      return null;
     }
 
     function calculatePriceRows(query) {
-      const normalizedQuery = String(query).normalize('NFKC').replace(/1\s*\+\s*1/g, 'ONEPLUSONE');
-      const clauses = normalizedQuery.split(/[,，、;；\n+]|再加上|加上|以及|和|與|跟|及/).map(part => part.replace(/ONEPLUSONE/g, '1+1').trim()).filter(Boolean);
+      const clauses = splitPriceClauses(query);
       const rows = [];
       let hasUnrecognized = false;
       let includesMealEstimate = false;
       let includesOnePlusOne = false;
       let skipOnePlusOneDrink = false;
+      let previousItem = null;
 
       clauses.forEach(clause => {
         if (isOnePlusOneQuery(clause)) {
@@ -1012,7 +1150,8 @@
             {name:'麥克雙牛堡', price:69}, {name:'麥克鷄塊（6塊）', price:69}, {name:'OREO冰炫風', price:69},
             {name:'麥香魚', price:69}, {name:'麥脆鷄腿（1塊）', price:69}
           ];
-          const normalized = normalizePriceText(raw);
+          const protectedRaw = raw.replace(/1\s*\+\s*1/g, 'ONEPLUSONE');
+          const normalized = normalizePriceText(protectedRaw);
           const inferredTiers = redItems.filter(red => {
             const item = MENU_ITEMS.find(menuItem => menuItem.n === red.name);
             return item && calculatorAliases(item).some(alias => normalized.includes(alias));
@@ -1020,23 +1159,32 @@
           const allTiers = [...new Set(explicitTiers.concat(inferredTiers))];
           const tier = allTiers.length === 1 ? allTiers[0] : null;
           const marker = normalized.indexOf('oneplusone');
-          const prefix = normalized.slice(0, marker).replace(/(?:nt)?(?:50|69)元?/g, '');
-          const suffix = normalized.slice(marker + 'oneplusone'.length).replace(/(?:nt)?(?:50|69)元?/g, '');
+          const prefix = marker >= 0 ? normalized.slice(0, marker).replace(/(?:nt)?(?:50|69)元?/g, '') : '';
+          const suffix = marker >= 0 ? normalized.slice(marker + 'oneplusone'.length).replace(/(?:nt)?(?:50|69)元?/g, '') : '';
           const quantity = getPriceQuantity(prefix, suffix);
           rows.push({name:tier ? '1+1星級點（NT$' + tier + '）' : '1+1星級點（請指定NT$50或NT$69）', quantity, unitPrice:tier, available:true, deal:true});
           skipOnePlusOneDrink = true;
+          previousItem = null;
           return;
         }
 
-        const match = findCalculatorItem(clause);
+        let match = findCalculatorItem(clause);
+        if (!match) {
+          const contextualItem = resolveContextualShorthandItem(clause, previousItem);
+          if (contextualItem) {
+            match = { item: contextualItem, alias: normalizePriceText(clause), index: 0 };
+          }
+        }
         if (skipOnePlusOneDrink) {
           skipOnePlusOneDrink = false;
           const whiteZoneExample = new Set(['可口可樂（小）','雪碧（小）','檸檬風味紅茶（小）','無糖紅茶（小）','無糖綠茶（小）','熱紅茶']);
-          if (match && whiteZoneExample.has(match.item.n)) return;
+          const checkNorm = normalizePriceText(clause);
+          const checkQty = match ? getPriceQuantity(checkNorm.slice(0, match.index), checkNorm.slice(match.index + match.alias.length)) : 1;
+          if (match && whiteZoneExample.has(match.item.n) && checkQty === 1) return;
         }
         if (!match) {
           const residue = normalizePriceText(clause)
-            .replace(/多少錢|多少元|總共|總價|合計|一共|價錢|價格|請問|麻煩|幫我|幫|計算|試算|大約|大概|新台幣|nt|多少|元|套餐|全餐|想要|我要|買|點|餐點|品項|個|份|杯|包|組|件|的|呢|嗎|可不可以|可以|算|熱量|卡路里|大卡|kcal|過敏原|過敏|營養成分|營養標示|成分|成份|原料|產地|素食|wifi|無線網路|停車|電話|地址|有幾|有沒有|是什麼/g, '')
+            .replace(/多少錢|多少元|總共|總價|合計|一共|加總|價錢|價格|請問|麻煩|幫我|幫|計算|試算|大約|大概|新台幣|nt|多少|元|套餐|全餐|想要|我要|買|點|餐點|品項|個|份|杯|包|組|件|的|呢|嗎|可不可以|可以|算|有提供|提供|有哪些|有什麼|是什麼|單點|有幾/g, '')
             .replace(/\d+/g, '');
           if (residue.length > 1) hasUnrecognized = true;
           return;
@@ -1056,25 +1204,86 @@
           mealEstimate = true;
         }
         if (hasMeal) includesMealEstimate = true;
+        previousItem = item;
         rows.push({name:item.n, quantity, unitPrice, available, mealEstimate});
       });
 
       return {rows, hasUnrecognized, includesMealEstimate, includesOnePlusOne};
     }
 
+    function findItemFamilyResponse(query) {
+      if (LIMITED_KEYWORDS_RE.test(query)) return null;
+      const sentences = String(query).normalize('NFKC').split(/[？?。!！\n]+/).map(part => part.trim()).filter(Boolean);
+      const nonAttrText = sentences
+        .filter(sentence => !isAttributeOnlyClause(sentence))
+        .map(sentence => stripAttributePhrases(sentence))
+        .join(' ')
+        .trim();
+      const targetText = nonAttrText || query;
+      if (isOnePlusOneQuery(targetText)) return null;
+      const normalized = normalizePriceText(targetText);
+      const stripped = normalized.replace(/麥當勞|台灣|多少錢|多少元|價錢|價格|單點|多少|元|請問|可以|查|查詢|請問一下|呢|嗎|呀|啊|一下|賣/g, '');
+      if (!stripped) return null;
+
+      // 依別名長度由長到短比對，避免「可口可樂zero」被「可口可樂」蓋過
+      const candidates = [];
+      ITEM_FAMILIES.forEach(family => {
+        family.aliases.forEach(alias => {
+          const normAlias = normalizePriceText(alias);
+          if (stripped === normAlias) candidates.push({ family, alias: normAlias });
+        });
+      });
+      if (!candidates.length) return null;
+      candidates.sort((a, b) => b.alias.length - a.alias.length);
+      const chosen = candidates[0].family;
+
+      const availableItems = MENU_ITEMS.filter(item => isAvailable(item) && chosen.match(item));
+      if (!availableItems.length) return null;
+
+      const lines = availableItems.map(item =>
+        '・' + item.n + '：' + (item.p === null ? '價格依門市' : 'NT$' + item.p)
+      );
+      const noteText = chosen.note ? '\n' + chosen.note : '';
+      const answer = '「' + chosen.key + '」目前供應規格與單點門市參考價：\n' +
+        lines.join('\n') +
+        noteText +
+        '\n價格資料整理日：' + DATA_AS_OF + '。各店售價與供應依門市／麥當勞 App 為準。';
+      const results = availableItems.map(item => {
+        const qa = makeMenuQA(item);
+        return {
+          item: { question: qa.question, answer: qa.answer, source: qa.source, addedAt: DATA_AS_OF, origin: 'builtin' },
+          relevance: 1,
+          label: '常態現售規格'
+        };
+      });
+      return { family: chosen, items: availableItems, answer, results };
+    }
+
     function renderPriceCalculation(query, suppressForAttribute) {
       const panel = $('price-breakdown');
-      const priceIntent = /總共|總價|合計|一共|加總|多少錢|價錢|價格|多少元|算多少|計算|試算/.test(query);
-      const hasQuantity = /(?:\d+|[一二兩三四五六七八九十]+)(?:個|份|杯|包|組|件)/.test(query);
-      const infoQuery = /有哪些|有什麼|清單|列表|自由配|紅區|白區|怎麼搭|推薦/.test(query);
+      const sentences = String(query).normalize('NFKC').split(/[？?。!！\n]+/).map(part => part.trim()).filter(Boolean);
+      const priceText = sentences
+        .filter(sentence => !isAttributeOnlyClause(sentence))
+        .map(sentence => stripAttributePhrases(sentence))
+        .join('？')
+        .trim();
+      const targetForPrice = priceText || query;
+      const priceIntent = PRICE_INTENT_RE.test(targetForPrice);
+      const hasQuantity = /(?:\d+|[一二兩三四五六七八九十]+)(?:個|份|杯|包|組|件)/.test(targetForPrice);
+      const infoQuery = INFO_LIST_RE.test(targetForPrice);
       const {rows, hasUnrecognized, includesMealEstimate, includesOnePlusOne} = calculatePriceRows(query);
       const calculationIntent = priceIntent || hasQuantity || rows.length > 1 || rows.some(row => row.quantity > 1);
       if (suppressForAttribute || infoQuery || !calculationIntent) {
         panel.hidden = true;
         return { active: false, rows: [] };
       }
+      // 純問「1+1多少錢」且未指定方案／數量時，交回 MENU_FAQ 完整說明 NT$50 與 NT$69 規則
+      if (rows.length === 1 && rows[0].deal && rows[0].unitPrice === null && rows[0].quantity === 1 && !hasQuantity) {
+        panel.hidden = true;
+        return { active: false, rows: [] };
+      }
       if (!rows.length) {
-        const multiOrExplicitTotal = /總共|總價|合計|一共|加總|算多少|試算|\+|,|，|、|和|與|跟|加上/.test(query);
+        const multiOrExplicitTotal = /總共|總價|合計|一共|加總|算多少|試算|\+|,|，|、|和|與|跟|加上/.test(targetForPrice);
         if (!multiOrExplicitTotal) {
           panel.hidden = true;
           return { active: false, rows: [] };
@@ -1189,7 +1398,7 @@
       }
 
       const requestedAttrs = findRequestedAttributes(query);
-      const hasPriceIntent = /多少錢|多少元|總價|總共|合計|價錢|價格|試算|幾元/.test(query);
+      const hasPriceIntent = PRICE_INTENT_RE.test(query);
       const topK = Number($('top-k').value) || 3;
       const results = retrieve(query, topK);
 
@@ -1210,6 +1419,7 @@
 
       const suppressPrice = Boolean(requestedAttrs.length && !hasPriceIntent);
       const priceCalc = renderPriceCalculation(query, suppressPrice);
+      const familyResponse = hasPriceIntent && !priceCalc.rows.length ? findItemFamilyResponse(query) : null;
       const budget = buildBudgetResponse(query);
       if (budget) {
         renderResults(budget.results);
@@ -1241,21 +1451,31 @@
         const match = results.find(res => res.relevance >= MIN_RELEVANCE && group.answerRe.test(res.item.question + '\n' + res.item.answer)) || null;
         return { group, match };
       });
+      const foundAttrs = attrChecks.filter(entry => entry.match);
       const missingAttrs = attrChecks.filter(entry => !entry.match).map(entry => entry.group);
       const missingLabels = missingAttrs.map(group => group.label).join('、');
 
       if (priceCalc.active) {
         if (priceCalc.rows.length) {
-          if (missingAttrs.length) {
-            const attrNote = buildMissingAttrText(missingAttrs);
-            $('answer-state').textContent = '已回答價格；部分屬性資料未提及';
-            answerBody.textContent = '【參考價格】\n' + priceCalc.summaryText + '\n\n【屬性查詢】\n' + attrNote;
-            answerFoot.innerHTML = '<span>回答依據</span><span class="citation">價格試算規則＋菜單資料庫</span><span class="citation">未收錄屬性：' + escapeHTML(missingLabels) + '</span><span>資料日 ' + DATA_AS_OF + '</span>';
+          if (requestedAttrs.length) {
+            const attrParts = [];
+            if (foundAttrs.length) {
+              attrParts.push(foundAttrs.map(entry => entry.match.item.answer).filter((v, i, arr) => arr.indexOf(v) === i).join('\n'));
+            }
+            if (missingAttrs.length) {
+              attrParts.push(buildMissingAttrText(missingAttrs));
+            }
+            $('answer-state').textContent = missingAttrs.length ? '已回答價格；部分屬性資料未提及' : '已同時回答價格與屬性查詢';
+            answerBody.textContent = '【參考價格】\n' + priceCalc.summaryText + '\n\n【屬性查詢】\n' + attrParts.join('\n');
+            answerFoot.innerHTML = '<span>回答依據</span><span class="citation">價格試算規則＋菜單資料庫</span>' +
+              (missingAttrs.length ? '<span class="citation">未收錄屬性：' + escapeHTML(missingLabels) + '</span>' : '') +
+              '<span>資料日 ' + DATA_AS_OF + '</span>';
             renderAssembledPrompt(
               query,
-              '價格試算＋屬性檢查',
+              missingAttrs.length ? '價格試算＋屬性檢查' : '價格試算＋檢索屬性',
               results,
-              '【價格試算規則結果】\n' + priceCalc.summaryText + '\n\n【屬性檢查判斷】問題同時詢問「' + missingLabels + '」，但知識庫未收錄該屬性，須一併回答「資料未提及」。'
+              '【價格試算規則結果】\n' + priceCalc.summaryText +
+              (missingAttrs.length ? '\n\n【屬性檢查判斷】問題同時詢問「' + missingLabels + '」，但知識庫未收錄該屬性，須一併回答「資料未提及」。' : '')
             );
             return;
           }
@@ -1282,16 +1502,60 @@
         $('price-breakdown').hidden = true;
       }
 
+      if (familyResponse) {
+        $('price-breakdown').hidden = true;
+        renderResults(familyResponse.results.slice(0, Math.max(topK, familyResponse.results.length)));
+        if (requestedAttrs.length) {
+          const attrParts = [];
+          if (foundAttrs.length) {
+            attrParts.push(foundAttrs.map(entry => entry.match.item.answer).filter((v, i, arr) => arr.indexOf(v) === i).join('\n'));
+          }
+          if (missingAttrs.length) {
+            attrParts.push(buildMissingAttrText(missingAttrs));
+          }
+          $('answer-state').textContent = missingAttrs.length ? '已列出常態規格價格；部分屬性資料未提及' : '已列出常態規格價格與屬性查詢';
+          answerBody.textContent = '【參考價格】\n' + familyResponse.answer + '\n\n【屬性查詢】\n' + attrParts.join('\n');
+          answerFoot.innerHTML = '<span>回答依據</span><span class="citation">常態現售品項彙整</span>' +
+            (missingAttrs.length ? '<span class="citation">未收錄屬性：' + escapeHTML(missingLabels) + '</span>' : '') +
+            '<span>資料日 ' + DATA_AS_OF + '</span>';
+          renderAssembledPrompt(
+            query,
+            '多規格彙整＋屬性檢查',
+            familyResponse.results,
+            '【常態規格價格彙整】\n' + familyResponse.answer +
+            (missingAttrs.length ? '\n\n【屬性檢查判斷】問題同時詢問「' + missingLabels + '」，知識庫未收錄該屬性，須一併回答「資料未提及」。' : '')
+          );
+          return;
+        }
+        $('answer-state').textContent = '已彙整現售規格參考價';
+        answerBody.textContent = familyResponse.answer;
+        answerFoot.innerHTML = '<span>回答依據</span><span class="citation">常態現售品項彙整（' + familyResponse.items.length + ' 種規格）</span><span>資料日 ' + DATA_AS_OF + '</span>';
+        renderAssembledPrompt(query, '多規格價格彙整', familyResponse.results, '【常態規格價格彙整】\n' + familyResponse.answer);
+        return;
+      }
+
       if (requestedAttrs.length) {
         if (missingAttrs.length) {
-          if (hasPriceIntent && results.length && results[0].relevance >= MIN_RELEVANCE) {
-            const topDoc = results[0];
-            const attrNote = buildMissingAttrText(missingAttrs);
-            $('answer-state').textContent = '已回答價格；部分屬性資料未提及';
-            answerBody.textContent = '【參考價格與規則】\n' + topDoc.item.answer + '\n\n【屬性查詢】\n' + attrNote;
-            answerFoot.innerHTML = '<span>回答依據</span><span class="citation">' + escapeHTML(topDoc.item.source) + '</span><span class="citation">未收錄屬性：' + escapeHTML(missingLabels) + '</span>';
-            renderAssembledPrompt(query, 'RAG 回答＋屬性檢查', results, '【屬性檢查判斷】檢索資料已回答價格／規則部分，但未收錄「' + missingLabels + '」，須一併說明資料未提及。');
-            return;
+          if (hasPriceIntent) {
+            const priceOnlyQuery = String(query).normalize('NFKC')
+              .split(/[？?。!！\n]+/)
+              .filter(sentence => sentence.trim() && !isAttributeOnlyClause(sentence))
+              .map(sentence => stripAttributePhrases(sentence))
+              .join(' ')
+              .trim();
+            const priceResults = priceOnlyQuery ? retrieve(priceOnlyQuery, topK) : results;
+            const topDoc = (priceResults.length && priceResults[0].relevance >= MIN_RELEVANCE)
+              ? priceResults[0]
+              : (results.length && results[0].relevance >= MIN_RELEVANCE ? results[0] : null);
+            if (topDoc) {
+              if (priceResults.length) renderResults(priceResults);
+              const attrNote = buildMissingAttrText(missingAttrs);
+              $('answer-state').textContent = '已回答價格；部分屬性資料未提及';
+              answerBody.textContent = '【參考價格與規則】\n' + topDoc.item.answer + '\n\n【屬性查詢】\n' + attrNote;
+              answerFoot.innerHTML = '<span>回答依據</span><span class="citation">' + escapeHTML(topDoc.item.source) + '</span><span class="citation">未收錄屬性：' + escapeHTML(missingLabels) + '</span>';
+              renderAssembledPrompt(query, 'RAG 回答＋屬性檢查', priceResults, '【屬性檢查判斷】檢索資料已回答價格／規則部分，但未收錄「' + missingLabels + '」，須一併說明資料未提及。');
+              return;
+            }
           }
           $('price-breakdown').hidden = true;
           $('answer-state').textContent = '資料未提及';
@@ -1398,7 +1662,7 @@
         id: makeId(),
         question,
         answer,
-        source: $('new-source').value.trim() || '個人手動新增（slep0721）',
+        source: $('new-source').value.trim() || '自行新增',
         addedAt: formatToday(),
         origin: 'user'
       });
